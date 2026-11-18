@@ -1,0 +1,375 @@
+/* Cristal: the page in Cristal's own colours (its dark glass, its blue) and its Windows typeface.
+   Picking a style in the gallery swaps these tokens for that style's (app.js). */
+:root {
+  --bg: #0b0c12;
+  --stage: #07080c;
+  --paper: #12141d;
+  --surface: #1a1d29;
+  --surface-2: #252937;
+  --ink: #f2f3f7;
+  --muted: #a9adbf;
+  --accent: #3d8bff;
+  --on-accent: #0b0c12;
+  --radius: 16px;
+  --f-text: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --f-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  /* five steps of type (plus the one giant word of the keys) */
+  --t-hero: clamp(44px, 3.8vw, 58px);
+  --t-h2: clamp(32px, 2.8vw, 42px);
+  --t-lead: 22px;
+  --t-body: 18px;
+  --t-small: 14px;
+  --gap: 12px;
+  --pad: clamp(24px, 3.4vw, 56px);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 var(--t-body)/1.55 var(--f-text);
+  font-optical-sizing: auto;
+  transition: background-color .5s ease, color .5s ease;
+}
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .2em; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 600; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+kbd { font: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--accent); color: var(--on-accent); }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- the split: a reading column and the screen that stays */
+.split {
+  display: grid;
+  grid-template-columns: 46fr 54fr;
+  gap: var(--gap);
+  padding: var(--gap);
+  align-items: start;
+}
+.lectura { min-width: 0; }
+.escenario {
+  position: sticky;
+  top: var(--gap);
+  height: calc(100svh - 2 * var(--gap));
+  border-radius: var(--radius);
+  background: var(--stage);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(20px, 2vw, 32px);
+  transition: background-color .5s ease;
+}
+.atajo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-height: 1.4em;
+  font: 600 var(--t-h2)/1.1 var(--f-display);
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+}
+.atajo kbd {
+  background: var(--surface-2);
+  color: var(--ink);
+  padding: .12em .5em .18em;
+  border-radius: 14px;
+  transition: background-color .5s ease;
+}
+.pantallas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: calc(100svh - 2 * var(--gap) - 190px);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+}
+.escena {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+.escena.activa { opacity: 1; }
+.escena video, .escena > img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.escena-docks { display: flex; align-items: center; justify-content: center; background: var(--surface); padding: 32px; }
+.docks { display: grid; gap: 22px; justify-items: center; }
+.docks img { border-radius: 14px; width: min(100%, 600px); }
+.pie-escena { margin-top: 20px; font-size: var(--t-small); color: var(--muted); max-width: 52ch; min-height: 3em; }
+
+/* ---- the first screen: a card with Cristal's visualizer as its stripe */
+.tarjeta {
+  background: var(--paper);
+  border-radius: var(--radius);
+  min-height: calc(100svh - 2 * var(--gap));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: background-color .5s ease;
+}
+.franja {
+  height: 56px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 0 24px;
+  background: var(--surface);
+  overflow: hidden;
+  transition: background-color .5s ease;
+}
+.franja span {
+  flex: 0 0 12px;
+  height: 100%;
+  background: var(--ink);
+  opacity: .88;
+  transform-origin: bottom;
+  border-radius: 3px 3px 0 0;
+}
+.tarjeta-cuerpo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 56px 32px 40px;
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: .14em;
+  font: 700 var(--t-hero)/1 var(--f-display);
+  letter-spacing: -0.03em;
+}
+.tarjeta .marca { font-size: clamp(64px, 8vw, 132px); letter-spacing: -0.045em; }
+.marca img { width: .86em; height: .86em; }
+.lema {
+  margin-top: 36px;
+  font: 600 var(--t-h2)/1.08 var(--f-display);
+  letter-spacing: -0.02em;
+  max-width: 17ch;
+}
+.entrada { margin-top: 36px; font-size: var(--t-lead); line-height: 1.45; max-width: 34ch; }
+.accion { margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.boton {
+  display: inline-flex;
+  align-items: center;
+  height: 54px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 600 var(--t-body)/1 var(--f-text);
+  text-decoration: none;
+  transition: transform .18s cubic-bezier(.2, .8, .2, 1), filter .18s ease, background-color .5s ease, color .5s ease;
+}
+.boton:hover { filter: brightness(1.1); transform: translateY(-2px); }
+.boton:active { transform: translateY(0) scale(.97); }
+.nota { font-size: var(--t-small); color: var(--muted); }
+.tarjeta-enlaces {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding: 0 24px 28px;
+  font-size: var(--t-small);
+}
+.tarjeta-enlaces a { text-decoration: none; color: var(--muted); transition: color .2s ease; }
+.tarjeta-enlaces a:hover { color: var(--ink); }
+
+/* ---- sections of the reading column */
+.bloque { padding: 176px var(--pad) 0; }
+.bloque h2 { font-size: var(--t-h2); line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 24px; max-width: 18ch; }
+.intro { font-size: var(--t-lead); line-height: 1.45; max-width: 36ch; margin-bottom: 72px; }
+.texto { max-width: 46ch; margin-bottom: 20px; }
+
+/* each proof above its text: the reading column is narrower than the panel and text side by side */
+.modulo { display: grid; gap: 18px; max-width: 560px; margin-bottom: 96px; }
+.modulo:last-child { margin-bottom: 0; }
+.prueba {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+  overflow: hidden;
+  transition: background-color .5s ease;
+}
+.prueba img { max-width: none; border-radius: 10px; }
+.prueba-dock img { width: 470px; }
+.prueba-teclas img { width: 640px; }
+.modulo-texto h3 { font-size: var(--t-lead); line-height: 1.25; margin-bottom: 8px; }
+.modulo-texto p { max-width: 46ch; }
+.modulo-texto p + p { margin-top: 8px; color: var(--muted); }
+
+.figura { margin: 0 0 40px; max-width: 680px; }
+.figura img { width: 100%; border-radius: var(--radius); }
+.figura figcaption { margin-top: 12px; font-size: var(--t-small); color: var(--muted); }
+
+.mesa { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--gap); margin-top: 40px; }
+.mesa img { border-radius: var(--radius); }
+
+/* ---- the styles: full width, a print with its swing tag per style */
+.estilos { padding: 200px calc(var(--gap) + var(--pad)) 40px; }
+.estilos-cabeza { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px 64px; align-items: end; margin-bottom: 40px; }
+.estilos-cabeza h2 { font-size: var(--t-h2); letter-spacing: -0.02em; }
+.estilos-cabeza p { max-width: 48ch; }
+.rejilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px var(--gap); }
+.ficha {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1);
+}
+.ficha:hover { transform: translateY(-4px); }
+.ficha:active { transform: translateY(-1px) scale(.99); }
+.ficha img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: left top; border-radius: var(--radius) var(--radius) 0 0; }
+.etiqueta {
+  display: grid;
+  gap: 6px;
+  min-height: 96px;
+  padding: 12px 14px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: #1a1d29;
+  color: #f2f3f7;
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+}
+.etiqueta .fila { display: flex; justify-content: space-between; gap: 8px; }
+.etiqueta .nombre { font-size: var(--t-body); font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; }
+.ficha[aria-pressed="true"] .nombre::after { content: "Puesto"; font-size: var(--t-small); font-weight: 600; }
+.estilos-resto { margin-top: 40px; max-width: 70ch; color: var(--muted); }
+
+/* ---- the shop, live from its own list: a real table */
+.programas { width: 100%; max-width: 680px; margin-top: 32px; border-collapse: separate; border-spacing: 0 6px; }
+.programas caption { text-align: left; font-size: var(--t-lead); font-weight: 600; font-family: var(--f-display); padding-bottom: 10px; }
+.programas thead th { text-align: left; font-size: var(--t-small); font-weight: 600; color: var(--muted); padding: 0 16px 2px; }
+.programas td { background: var(--surface); padding: 14px 16px; vertical-align: middle; transition: background-color .5s ease; }
+.programas td:first-child { border-radius: var(--radius) 0 0 var(--radius); width: 72px; }
+.programas td:last-child { border-radius: 0 var(--radius) var(--radius) 0; font-size: var(--t-small); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.programas td img { width: 40px; height: 40px; object-fit: contain; }
+.programas strong { display: block; font-weight: 600; }
+.programas td span { display: block; font-size: var(--t-small); color: var(--muted); }
+
+/* ---- the keys: one giant word, then filled bars that open */
+.atajos { container-type: inline-size; max-width: calc(680px + 2 * var(--pad)); }
+.bloque h2.palabra {
+  font-size: 33cqw;
+  line-height: .8;
+  letter-spacing: -0.05em;
+  font-weight: 800;
+  max-width: none;
+  margin-bottom: 20px;
+}
+.atajos details { background: var(--surface); border-radius: var(--radius); margin-bottom: 6px; transition: background-color .5s ease; }
+.atajos summary {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  transition: color .2s ease;
+}
+.atajos summary::-webkit-details-marker { display: none; }
+.atajos summary::after { content: "+"; font-size: var(--t-lead); font-weight: 400; transition: transform .25s ease; }
+.atajos details[open] summary::after { transform: rotate(45deg); }
+.atajos summary:hover { color: var(--accent); }
+.atajos dl { margin: 0; padding: 0 20px 20px; }
+.atajos details:not([open]) > dl { display: none; }
+.atajos dl div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; }
+.atajos dt { color: var(--muted); }
+.atajos dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.atajos-pie { margin-top: 24px; color: var(--muted); }
+
+/* ---- the questions, as reading text */
+.respuestas { max-width: 46ch; }
+.respuestas p { margin-bottom: 20px; }
+.respuestas strong { font-weight: 600; }
+
+.cierre { padding: 30svh var(--pad) 20svh; }
+.cierre p:first-of-type { font-size: var(--t-lead); max-width: 34ch; }
+.cierre .accion { align-items: flex-start; margin-top: 24px; }
+.cierre .boton { height: 46px; padding: 0 22px; }
+
+/* ---- the footer: a picture half, the menu half */
+.pie { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; }
+.pie-foto { overflow: hidden; }
+.pie-foto img { width: 100%; height: 100%; object-fit: cover; }
+.pie-menu { background: var(--paper); padding: 80px var(--pad) 32px; display: flex; flex-direction: column; transition: background-color .5s ease; }
+.marca-pie { font-size: var(--t-lead); gap: 10px; }
+.marca-pie img { width: 32px; height: 32px; }
+.pie-menu nav { margin-top: 56px; display: grid; gap: 18px; justify-items: start; }
+.pie-menu nav a {
+  font: 700 var(--t-h2)/1.1 var(--f-display);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), color .2s ease;
+}
+.pie-menu nav:hover a { color: var(--muted); }
+.pie-menu nav a:hover, .pie-menu nav a:focus-visible { color: var(--ink); transform: translateX(12px); }
+.pie-bloques { display: flex; flex-wrap: wrap; gap: 24px 56px; margin-top: 64px; }
+.pie-bloques p { color: var(--muted); }
+.pie-bloques a { color: var(--ink); }
+.legal { margin-top: auto; padding-top: 48px; font-size: var(--t-small); color: var(--muted); max-width: 70ch; }
+
+/* ---- motion: parts of each section rise in, once (only when motion is welcome) */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-entra] { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .8s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--retraso, 0ms); }
+  .js [data-entra].visto { opacity: 1; transform: none; }
+  @keyframes latido { 0%, 100% { transform: scaleY(var(--a, .4)); } 50% { transform: scaleY(var(--b, .9)); } }
+  .js .franja span { animation: latido var(--d, 1.4s) ease-in-out infinite; animation-delay: var(--t, 0s); }
+}
+
+/* ---- tablets and phones: the screen comes after the first card, then the reading */
+@media (max-width: 960px) {
+  .split { grid-template-columns: 1fr; }
+  .escenario { position: relative; top: 0; height: auto; padding: 20px; }
+  .split:first-child .escenario { order: 2; }
+  .split:first-child .lectura { display: contents; }
+  .split:first-child .tarjeta { order: 1; }
+  .split:first-child .bloque { order: 3; }
+  .split-b .escenario { order: -1; }
+  .pantallas { max-height: none; }
+  .atajo { font-size: 24px; margin-bottom: 16px; }
+  .atajo kbd { border-radius: 10px; }
+  .pie-escena { min-height: 0; }
+  .tarjeta { min-height: 0; }
+  .tarjeta-cuerpo { padding: 40px 20px 32px; }
+  .tarjeta .marca { font-size: clamp(56px, 17vw, 132px); }
+  .lema { margin-top: 24px; font-size: clamp(26px, 6.6vw, 42px); }
+  .entrada { margin-top: 24px; font-size: var(--t-body); }
+  .bloque { padding: 112px 20px 0; }
+  .bloque.atajos { padding-top: 168px; }
+  .modulo { margin-bottom: 64px; }
+  .estilos { padding: 128px 20px 24px; }
+  .estilos-cabeza { grid-template-columns: 1fr; }
+  .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 8px; }
+  .etiqueta .fila:nth-child(2) { display: none; }
+  .etiqueta .fila:first-child { flex-wrap: wrap; row-gap: 2px; }
+  .etiqueta { min-height: 0; }
+  .cierre { padding: 20svh 20px 14svh; }
+  .pie { grid-template-columns: 1fr; }
+  .pie-foto { height: 50svh; }
+  .pie-menu { padding: 40px 20px 24px; }
+  .pie-menu nav a { font-size: 8vw; }
+  .programas td:first-child { width: 56px; padding-right: 0; }
+}
+@media (max-width: 560px) {
+  .programas thead { display: none; }
+  .programas td:last-child { white-space: normal; }
+}
