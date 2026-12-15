@@ -26,53 +26,84 @@
 
 <main id="arriba">
 
-  <!-- El nombre, como el friso de un templo, pasando por delante de lo que suena -->
+  <!-- El nombre pasa como el friso de un templo por detrás de lo que suena; la tarjeta es la de la Interfaz, hecha en HTML -->
   <section class="portada" aria-labelledby="titulo">
     <div class="friso">
-      <figure class="friso-foto">
-        <img src="media/interfaz-musica.jpg" width="1000" height="1000" alt="La tarjeta de la música en la Interfaz de Elysium: «Ciudad de cristal», teñida con el color de su portada, con la letra debajo.">
-      </figure>
       <div class="friso-linea" aria-hidden="true">
         <div class="friso-pista"><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div>
         <div class="friso-pista"><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div>
       </div>
-      <div class="friso-linea friso-claro" aria-hidden="true">
-        <div class="friso-pista"><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div>
-        <div class="friso-pista"><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div>
+      <div class="suena" data-ui role="group" aria-label="La tarjeta de la música de la Interfaz: «Ciudad de cristal», con su letra">
+        <div class="suena-cabeza">
+          <svg class="suena-portada" viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a84a"/><stop offset="1" stop-color="#5a2e14"/></linearGradient></defs><rect width="600" height="600" fill="url(#cielo)"/><circle cx="380" cy="230" r="90" fill="#ffe29a"/><ellipse cx="150" cy="640" rx="330" ry="220" fill="#3a1e10"/><ellipse cx="520" cy="680" rx="300" ry="230" fill="#24120a"/></svg>
+          <div class="suena-datos">
+            <p class="suena-app">Spotify</p>
+            <p class="suena-titulo">Ciudad de cristal</p>
+            <p class="suena-artista">Artista de ejemplo</p>
+          </div>
+        </div>
+        <div class="suena-barra">
+          <span id="suena-tiempo">0:42</span>
+          <span class="suena-pista"><span class="suena-avance" id="suena-avance"></span></span>
+          <span>3:34</span>
+        </div>
+        <div class="suena-botones">
+          <button type="button" id="suena-atras" aria-label="Línea anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7z"/></svg></button>
+          <button type="button" class="suena-pausa" id="suena-pausa" aria-label="Pausa" aria-pressed="false"><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-sigue" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg></button>
+          <button type="button" id="suena-alante" aria-label="Línea siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
+        </div>
+        <ol class="suena-letra" id="suena-letra" aria-hidden="true">
+          <li>Se encienden las luces de la ciudad</li>
+          <li class="ahora">y el cristal se llena de color</li>
+          <li>cada aviso cae como una estrella</li>
+          <li>sin parar la canción</li>
+          <li>subo el volumen, cierro los ojos</li>
+          <li>la noche entera suena a ti</li>
+          <li>y la letra va conmigo, línea a línea</li>
+          <li>hasta el final</li>
+        </ol>
       </div>
     </div>
     <h1 id="titulo" class="portada-titulo"><span class="oculto">Elysium: </span>Tu móvil, tu música y tu día, en el PC</h1>
-    <p class="portada-frase">Una app gratis para Windows 11, sin cuenta, sin anuncios y sin versión de pago.</p>
-    <div class="portada-pie">
-      <p class="portada-dato" id="dato">Versión 2026.12.15 · 96 MB</p>
+    <p class="portada-frase">Una app gratis para Windows 11, sin cuenta y sin anuncios.</p>
+    <div class="portada-accion">
       <a class="boton" id="descargar" href="https://github.com/FutureKiddo/elysium-tienda/releases/download/cristal%402026.12.15.1245/Instalar-Elysium.exe">Descargar para Windows</a>
+      <p class="portada-dato" id="dato">Versión 2026.12.15 · 96 MB</p>
     </div>
   </section>
 
-  <!-- Las tres teclas: se pueden pulsar de verdad -->
+  <!-- Las tres teclas: se pueden pulsar de verdad, en el teclado o aquí -->
   <section class="teclas" id="teclas" aria-labelledby="t-teclas">
-    <div class="teclas-placa">
-      <figure class="pantalla" id="p-interfaz" data-tecla="F12">
-        <img src="media/interfaz.jpg" width="2400" height="1350" loading="lazy" alt="La Interfaz de Elysium sobre la pantalla difuminada: los avisos del móvil a la izquierda, la canción con su letra en el centro, el PC y las descargas a la derecha y el dock de apps abajo.">
-      </figure>
-      <figure class="pantalla" id="p-agora" data-tecla="F7">
-        <img src="media/agora-inicio.jpg" width="1920" height="1200" loading="lazy" alt="Ágora, la ventana de ajustes de Elysium, en su Inicio: lo que suena, el calendario, los avisos que esperan y el estado del PC.">
-      </figure>
-      <figure class="pantalla" id="p-suena" data-tecla="F8">
-        <video width="1200" height="900" muted loop playsinline preload="none" poster="media/letra.jpg" aria-label="Ahora suena: la canción a pantalla completa con su letra sincronizada.">
-          <source src="media/letra.webm" type="video/webm">
-          <source src="media/letra.mp4" type="video/mp4">
-        </video>
-      </figure>
-    </div>
-    <div class="teclas-texto">
-      <div class="pestanas" role="tablist" aria-label="Las tres pantallas de Elysium">
-        <button type="button" role="tab" id="tab-F12" aria-controls="p-interfaz" aria-selected="true" data-tecla="F12">Ctrl + Shift + F12</button>
-        <button type="button" role="tab" id="tab-F7" aria-controls="p-agora" aria-selected="false" data-tecla="F7">F7</button>
-        <button type="button" role="tab" id="tab-F8" aria-controls="p-suena" aria-selected="false" data-tecla="F8">F8</button>
+    <div class="teclas-cabeza">
+      <h2 id="t-teclas">Tres teclas, tres pantallas</h2>
+      <div class="teclado">
+        <span class="tecla tecla-fija" data-fija="Control" aria-hidden="true">Ctrl</span>
+        <span class="mas" aria-hidden="true">+</span>
+        <span class="tecla tecla-fija" data-fija="Shift" aria-hidden="true">Shift</span>
+        <span class="mas" aria-hidden="true">+</span>
+        <div class="pestanas" role="tablist" aria-label="Las tres pantallas de Elysium">
+          <button type="button" class="tecla" role="tab" id="tab-F12" aria-controls="p-interfaz" aria-selected="true" data-tecla="F12" aria-label="Ctrl + Shift + F12: la Interfaz"><b>F12</b><span>Interfaz</span></button>
+          <button type="button" class="tecla" role="tab" id="tab-F7" aria-controls="p-agora" aria-selected="false" data-tecla="F7" aria-label="Ctrl + Shift + F7: Ágora"><b>F7</b><span>Ágora</span></button>
+          <button type="button" class="tecla" role="tab" id="tab-F8" aria-controls="p-suena" aria-selected="false" data-tecla="F8" aria-label="Ctrl + Shift + F8: Ahora suena"><b>F8</b><span>Ahora suena</span></button>
+        </div>
       </div>
-      <div class="teclas-cuerpo">
-        <h2 id="t-teclas">Tres teclas, tres pantallas</h2>
+    </div>
+    <div class="teclas-cuerpo">
+      <div class="teclas-placa">
+        <figure class="pantalla" id="p-interfaz" data-tecla="F12" role="tabpanel" aria-labelledby="tab-F12">
+          <img src="media/interfaz.jpg" width="2400" height="1350" loading="lazy" alt="La Interfaz de Elysium sobre la pantalla difuminada: los avisos del móvil a la izquierda, la canción con su letra en el centro, el PC y las descargas a la derecha y el dock de apps abajo.">
+        </figure>
+        <figure class="pantalla" id="p-agora" data-tecla="F7" role="tabpanel" aria-labelledby="tab-F7">
+          <img src="media/agora-inicio.jpg" width="1920" height="1200" loading="lazy" alt="Ágora, la ventana de ajustes de Elysium, en su Inicio: lo que suena, el calendario, los avisos que esperan y el estado del PC.">
+        </figure>
+        <figure class="pantalla" id="p-suena" data-tecla="F8" role="tabpanel" aria-labelledby="tab-F8">
+          <video width="1200" height="900" muted loop playsinline preload="none" poster="media/letra.jpg" aria-label="Ahora suena: la canción a pantalla completa con su letra sincronizada.">
+            <source src="media/letra.webm" type="video/webm">
+            <source src="media/letra.mp4" type="video/mp4">
+          </video>
+        </figure>
+      </div>
+      <div class="teclas-texto">
         <div class="explica" data-tecla="F12">
           <h3>La Interfaz</h3>
           <p>Se abre encima de lo que estés haciendo, también de un juego. Los avisos del móvil a un lado, la canción con su letra en el centro, tu PC y tus descargas al otro, y abajo un dock con WhatsApp, Instagram, Discord y tus apps.</p>
@@ -85,11 +116,8 @@
           <h3>Ahora suena</h3>
           <p>La canción a pantalla completa, con su portada, su letra al segundo, catorce fondos y ocho visualizadores que bailan con lo que suena.</p>
         </div>
-        <p class="pista">Pulsa las teclas en tu teclado: aquí ya funcionan.</p>
-      </div>
-      <div class="acciones">
-        <a class="celda celda-tinta" href="#descargar-final">Descargar</a>
-        <a class="celda" href="#atajos">Todos los atajos</a>
+        <p class="pista">Pulsa Ctrl + Shift + F12, F7 o F8 en tu teclado: en esta página ya funcionan.</p>
+        <a class="enlace" href="#atajos">Ver todos los atajos</a>
       </div>
     </div>
   </section>
@@ -161,19 +189,27 @@
 
     <article class="modulo">
       <div class="prueba prueba-tienda" data-ui>
-        <img src="media/agora-tienda-recorte.jpg" width="960" height="575" loading="lazy" alt="La Tienda dentro de Ágora: el buscador, los filtros y el Conversor destacado.">
+        <ul class="tienda" id="tienda-lista" aria-label="Lo que hay ahora en la Tienda">
+          <li><img src="media/tienda/apolus.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Apolus <span>PC · Android</span></p><p class="tienda-resumen">Tu música del PC y de YouTube Music, con letras que van al segundo.</p></div></li>
+          <li><img src="media/tienda/creador-de-stickers.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Creador de stickers <span>PC · Android</span></p><p class="tienda-resumen">Crea packs de stickers para WhatsApp, fijos o animados, desde PNG, JPG y GIF.</p></div></li>
+          <li><img src="media/tienda/enfoque.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Enfoque <span>Extensión</span></p><p class="tienda-resumen">Pomodoro que bloquea las webs que te distraen.</p></div></li>
+          <li><img src="media/tienda/lucero.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Lucero <span>PC · Android</span></p><p class="tienda-resumen">Horario, tareas, exámenes y Pomodoro, en el móvil y en el PC.</p></div></li>
+          <li><img src="media/tienda/generador-de-contrasenas.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Generador de contraseñas <span>PC</span></p><p class="tienda-resumen">Convierte una frase en una contraseña segura con una máquina de bolas en pixel art.</p></div></li>
+          <li><img src="media/tienda/conversor.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Conversor <span>PC</span></p><p class="tienda-resumen">Vídeo, audio e imágenes a cualquier formato, y quitar fondos con IA.</p></div></li>
+          <li><img src="media/tienda/filee.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Filee <span>PC</span></p><p class="tienda-resumen">Convierte archivos arrastrándolos: imágenes, PDF, Office, vídeo, audio y más.</p></div></li>
+          <li><img src="media/tienda/roomy.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Roomy <span>PC</span></p><p class="tienda-resumen">Limpia el PC: cachés, restos de Windows Update y temporales, explicando cada cosa.</p></div></li>
+          <li><img src="media/tienda/screenforge.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Screenforge <span>PC</span></p><p class="tienda-resumen">Graba la pantalla con un zoom automático que sigue a tu cursor, sin marca de agua.</p></div></li>
+        </ul>
       </div>
       <div class="modulo-texto">
         <h3>La Tienda</h3>
-        <p id="tienda-texto">Programas, apps del móvil y extensiones que se instalan con un clic y quedan en el menú Inicio. Elysium avisa cuando sale una versión nueva, también de sí mismo.</p>
-        <ul class="tienda-lista" id="tienda-lista">
-          <li>Conversor</li><li>Creador de stickers</li><li>Generador de contraseñas</li><li>Lucero</li><li>Apolus</li><li>Enfoque</li>
-        </ul>
+        <p>Programas, apps del móvil y extensiones que se instalan con un clic y quedan en el menú Inicio como cualquier otro programa.</p>
+        <p>Elysium mira la Tienda al arrancar y cada pocas horas, y te avisa cuando sale una versión nueva, también de sí mismo.</p>
       </div>
     </article>
   </section>
 
-  <!-- 29 estilos: Ágora vestida de tres de ellos, como copias caídas alrededor del título -->
+  <!-- 29 estilos: Ágora vestida de tres de ellos, en abanico junto al título -->
   <section class="estilos" id="estilos" aria-labelledby="t-estilos">
     <h2 id="t-estilos" class="estilos-titulo"><span>29</span> <span>estilos</span></h2>
     <div class="copias">
