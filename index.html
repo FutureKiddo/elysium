@@ -4,178 +4,203 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elysium · tu móvil, tu música y tu día en el PC</title>
-<meta name="description" content="Elysium es una app gratis para Windows 11: los avisos y las llamadas del móvil, la música a pantalla completa con su letra y widgets en el escritorio, encima de lo que estés haciendo.">
+<meta name="description" content="Elysium es una app gratis para Windows 11: una isla arriba de la pantalla, la Interfaz con los avisos del móvil, la música con su letra y tus widgets, y Ágora para dejarlo todo a tu gusto.">
 <meta property="og:title" content="Elysium · tu móvil, tu música y tu día en el PC">
-<meta property="og:description" content="Avisos y llamadas del móvil, la música con su letra a pantalla completa, widgets y 29 estilos. Gratis, para Windows 11.">
-<meta property="og:image" content="media/escritorio.jpg">
-<meta name="theme-color" content="#0b0c12">
+<meta property="og:description" content="La isla, la Interfaz (Ctrl + Shift + F12), Ágora (Ctrl + Shift + F7) y Ahora suena (Ctrl + Shift + F8). Gratis, para Windows 11.">
+<meta property="og:image" content="https://futurekiddo.github.io/elysium/media/interfaz.jpg">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="media/elysium.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@700;800&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<main>
 
-<!-- first half of the page: the reading column and, beside it, the screen that never moves -->
-<div class="split" id="arriba">
-  <div class="lectura">
+<header class="barra">
+  <a href="#que-hace">Qué hace</a>
+  <a class="marca" href="#arriba" aria-label="Elysium, al principio"><img src="media/elysium.png" width="40" height="40" alt=""><span>Elysium</span></a>
+  <a href="#preguntas">Preguntas</a>
+</header>
 
-    <section class="tarjeta" id="inicio" data-escena="inicio" aria-label="Elysium">
-      <div class="franja" aria-hidden="true"></div>
-      <div class="tarjeta-cuerpo">
-        <h1 class="marca"><img src="media/elysium.png" width="128" height="128" alt=""><span>Elysium</span></h1>
-        <p class="lema">Tu móvil, tu música y tu día, en&nbsp;el&nbsp;PC</p>
-        <p class="entrada">Una app gratis para Windows 11 que trae a tu PC los avisos y las llamadas del móvil, pone la música a pantalla completa con su letra y llena el escritorio de widgets.</p>
-        <p class="accion">
-          <a class="boton" id="descargar" href="https://github.com/FutureKiddo/elysium-tienda/releases">Descargar para Windows</a>
-          <span class="nota" id="descargar-nota">Gratis · Windows 11</span>
-        </p>
-      </div>
-      <nav class="tarjeta-enlaces" aria-label="En esta página">
-        <a href="#avisos">Cómo funciona</a>
-        <a href="#estilos">Estilos</a>
-        <a href="#preguntas">Preguntas</a>
-      </nav>
-    </section>
+<main id="arriba">
 
-    <section class="bloque" id="avisos" data-escena="avisos" aria-labelledby="t-avisos">
-      <h2 id="t-avisos">Tu móvil, en el PC</h2>
-      <p class="intro">Elysium se pone encima de lo que estés haciendo, juegues o estudies, y no te saca de ahí.</p>
-
-      <div class="modulo">
-        <div class="prueba"><img src="media/aviso-whatsapp.png" width="380" height="130" alt="Aviso de WhatsApp en una tarjeta de cristal: Lucía pregunta si echáis una partida esta noche"></div>
-        <div class="modulo-texto">
-          <h3>Avisos que no te quitan el juego</h3>
-          <p>Los mensajes de WhatsApp, Instagram o Discord llegan del móvil a una tarjeta de cristal en la esquina, sin robar el foco.</p>
-          <p>Con «No molestar» esperan en el panel hasta que vuelvas.</p>
-        </div>
-      </div>
-
-      <div class="modulo">
-        <div class="prueba prueba-dock"><img src="media/dock-minimo.png" width="470" height="80" alt="El dock del panel con WhatsApp, Instagram, Telegram, Discord, X, YouTube, Spotify, Twitch, Enlace Móvil y Ajustes"></div>
-        <div class="modulo-texto">
-          <h3>Tus apps a un atajo</h3>
-          <p>Ctrl + Shift + F12 abre el panel: tus avisos, las llamadas, los contactos, la música y un dock con tus apps en ventanas propias.</p>
-          <p>Del 1 al 8 abres cada una sin tocar el ratón.</p>
-        </div>
-      </div>
-
-      <div class="modulo">
-        <div class="prueba prueba-teclas"><img src="media/teclas-llamada.png" width="970" height="298" alt="Teclas de un Stream Dock con una llamada entrante de Mamá: contestar, silenciar y colgar"></div>
-        <div class="modulo-texto">
-          <h3>Las llamadas, desde el teclado</h3>
-          <p>Cuando suena el móvil, contestas en el PC con Ctrl + Shift + F9 y cuelgas con F10.</p>
-          <p>Con un Stream Dock, cada llamada sale en sus teclas, con el nombre y el tiempo.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="bloque" id="musica" data-escena="musica" aria-labelledby="t-musica">
-      <h2 id="t-musica">La música, a lo grande</h2>
-      <figure class="figura">
-        <img src="media/letra-recorte.jpg" width="900" height="370" loading="lazy" alt="Letra sincronizada en Elysium: la línea que suena se ilumina palabra a palabra">
-        <figcaption>La línea que suena se ilumina palabra a palabra.</figcaption>
+  <!-- El nombre, como el friso de un templo, pasando por delante de lo que suena -->
+  <section class="portada" aria-labelledby="titulo">
+    <div class="friso">
+      <figure class="friso-foto">
+        <img src="media/interfaz-musica.jpg" width="1000" height="1000" alt="La tarjeta de la música en la Interfaz de Elysium: «Ciudad de cristal», teñida con el color de su portada, con la letra debajo.">
       </figure>
-      <p class="texto">Ctrl + Shift + F8 pone la canción que suene en el PC (Spotify, YouTube, Twitch o la que sea) a pantalla completa, con su portada y la letra a su tiempo. Si el vídeo tiene una intro, Elysium la oye y espera a que empiece a cantar.</p>
-      <p class="texto">Hay catorce fondos y ocho visualizadores que bailan con lo que suena: barras, espejo, bloques, anillo, halo, onda, aurora y orbe.</p>
-    </section>
-
-    <section class="bloque" id="widgets" data-escena="widgets" aria-labelledby="t-widgets">
-      <h2 id="t-widgets">Widgets en tu escritorio</h2>
-      <p class="texto">Reloj, el tiempo, tu calendario con Google y Lucero, cuentas atrás para los exámenes, la canción que suena con su letra, el rendimiento del PC y lo que has escuchado en la semana. Se colocan solos en una cuadrícula y cambian de forma al estirarlos.</p>
-      <div class="mesa">
-        <img src="media/widget-calendario.png" width="372" height="372" loading="lazy" alt="Widget de calendario con las tareas, el dentista y un examen de Física de la semana">
-        <img src="media/widget-reloj.png" width="372" height="188" loading="lazy" alt="Widget de reloj grande con la fecha">
+      <div class="friso-linea" aria-hidden="true">
+        <div class="friso-pista"><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div>
+        <div class="friso-pista"><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div>
       </div>
-    </section>
-
-  </div>
-
-  <aside class="escenario" aria-label="Elysium en una pantalla">
-    <p class="atajo" aria-hidden="true"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>F8</kbd></p>
-    <div class="pantallas">
-      <div class="escena activa" data-escena="inicio" data-atajo="Ctrl|Shift|F8" data-pie="Ahora suena: la canción a pantalla completa, con su letra.">
-        <video autoplay muted loop playsinline preload="auto" poster="media/letra.jpg" width="1200" height="900" aria-label="Elysium a pantalla completa con la letra de una canción de ejemplo"><source src="media/letra.webm" type="video/webm"><source src="media/letra.mp4" type="video/mp4"></video>
-      </div>
-      <div class="escena" data-escena="avisos" data-atajo="Ctrl|Shift|F12" data-pie="Los avisos del móvil llegan a la esquina y se apilan, los más nuevos arriba.">
-        <video muted loop playsinline preload="none" poster="media/escritorio.jpg" width="1200" height="900" aria-label="Escritorio con widgets de Elysium al que llegan avisos de WhatsApp, Discord e Instagram"><source src="media/escritorio.webm" type="video/webm"><source src="media/escritorio.mp4" type="video/mp4"></video>
-      </div>
-      <div class="escena" data-escena="musica" data-atajo="V|=cambia de visualizador" data-pie="El halo, uno de los ocho visualizadores, sobre el fondo de agujero negro.">
-        <video muted loop playsinline preload="none" poster="media/halo.jpg" width="1200" height="900" aria-label="El visualizador de halo latiendo alrededor de la portada"><source src="media/halo.webm" type="video/webm"><source src="media/halo.mp4" type="video/mp4"></video>
-      </div>
-      <div class="escena" data-escena="widgets" data-atajo="=En el escritorio" data-pie="Los widgets se quedan detrás de tus ventanas, como parte del fondo.">
-        <img src="media/escritorio-widgets.jpg" width="1200" height="900" loading="lazy" alt="Escritorio de Windows con widgets de Elysium: reloj, tiempo, calendario, música y visualizador">
+      <div class="friso-linea friso-claro" aria-hidden="true">
+        <div class="friso-pista"><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div>
+        <div class="friso-pista"><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div>
       </div>
     </div>
-    <p class="pie-escena">Ahora suena: la canción a pantalla completa, con su letra.</p>
-  </aside>
-</div>
+    <h1 id="titulo" class="portada-titulo"><span class="oculto">Elysium: </span>Tu móvil, tu música y tu día, en el PC</h1>
+    <p class="portada-frase">Una app gratis para Windows 11, sin cuenta, sin anuncios y sin versión de pago.</p>
+    <div class="portada-pie">
+      <p class="portada-dato" id="dato">Versión 2026.12.15 · 96 MB</p>
+      <a class="boton" id="descargar" href="https://github.com/FutureKiddo/elysium-tienda/releases/download/cristal%402026.12.15.1245/Instalar-Elysium.exe">Descargar para Windows</a>
+    </div>
+  </section>
 
-<!-- the one section that breaks the split: Elysium's styles, and the page wears the one you pick -->
-<section class="estilos" id="estilos" aria-labelledby="t-estilos">
-  <div class="estilos-cabeza">
-    <h2 id="t-estilos">29 estilos</h2>
-    <p>Cada estilo cambia Elysium entero: sus colores, su letra, sus bordes y hasta los iconos del dock. Pulsa uno y esta página se viste con él.</p>
-  </div>
-  <div class="rejilla" id="rejilla-estilos">
-    <button class="ficha" type="button" data-estilo="cristal" aria-pressed="true"><img src="media/estilos/cristal.jpg" width="1180" height="800" loading="lazy" alt="La Tienda de Elysium en el estilo Cristal"><span class="etiqueta"><span class="fila"><span>#121216</span><span>#FFFFFF</span><span>#0A84FF</span><span>22 px</span></span><span class="fila"><span>Segoe UI Variable</span><span>oscuro</span></span><span class="nombre">Elysium</span></span></button>
-    <button class="ficha" type="button" data-estilo="minimo" aria-pressed="false"><img src="media/estilos/minimo.jpg" width="1180" height="800" loading="lazy" alt="La Tienda de Elysium en el estilo Mínimo"><span class="etiqueta"><span class="fila"><span>#0C0C0C</span><span>#F4F4F4</span><span>#FFFFFF</span><span>6 px</span></span><span class="fila"><span>Space Grotesk</span><span>oscuro</span></span><span class="nombre">Mínimo</span></span></button>
-    <button class="ficha" type="button" data-estilo="terminal" aria-pressed="false"><img src="media/estilos/terminal.jpg" width="1180" height="800" loading="lazy" alt="La Tienda de Elysium en el estilo Terminal"><span class="etiqueta"><span class="fila"><span>#050A06</span><span>#4DFF7A</span><span>#FFCF4D</span><span>0 px</span></span><span class="fila"><span>IBM Plex Mono · VT323</span><span>oscuro</span></span><span class="nombre">Terminal</span></span></button>
-    <button class="ficha" type="button" data-estilo="revista" aria-pressed="false"><img src="media/estilos/revista.jpg" width="1180" height="800" loading="lazy" alt="La Tienda de Elysium en el estilo Revista"><span class="etiqueta"><span class="fila"><span>#F7F3EA</span><span>#151515</span><span>#C8102E</span><span>0 px</span></span><span class="fila"><span>Libre Franklin · Playfair</span><span>claro</span></span><span class="nombre">Revista</span></span></button>
-    <button class="ficha" type="button" data-estilo="retro90" aria-pressed="false"><img src="media/estilos/retro90.jpg" width="1180" height="800" loading="lazy" alt="La Tienda de Elysium en el estilo Retro 90"><span class="etiqueta"><span class="fila"><span>#3A8F8F</span><span>#C3C3C3</span><span>#00007A</span><span>0 px</span></span><span class="fila"><span>IBM Plex Sans · Silkscreen</span><span>claro</span></span><span class="nombre">Retro 90</span></span></button>
-    <button class="ficha" type="button" data-estilo="kawaii" aria-pressed="false"><img src="media/estilos/kawaii.jpg" width="1180" height="800" loading="lazy" alt="La Tienda de Elysium en el estilo Kawaii"><span class="etiqueta"><span class="fila"><span>#FFE6F0</span><span>#5B2F52</span><span>#FFB3D1</span><span>26 px</span></span><span class="fila"><span>Baloo 2</span><span>claro</span></span><span class="nombre">Kawaii</span></span></button>
-    <button class="ficha" type="button" data-estilo="neobrutal" aria-pressed="false"><img src="media/estilos/neobrutal.jpg" width="1180" height="800" loading="lazy" alt="La Tienda de Elysium en el estilo Neobrutal"><span class="etiqueta"><span class="fila"><span>#C9B8FF</span><span>#111111</span><span>#FF9BD2</span><span>16 px</span></span><span class="fila"><span>Bricolage Grotesque</span><span>claro</span></span><span class="nombre">Neobrutal</span></span></button>
-    <button class="ficha" type="button" data-estilo="riso" aria-pressed="false"><img src="media/estilos/riso.jpg" width="1180" height="800" loading="lazy" alt="La Tienda de Elysium en el estilo Riso"><span class="etiqueta"><span class="fila"><span>#1F1B1E</span><span>#FF5FA2</span><span>#FF5FA2</span><span>0 px</span></span><span class="fila"><span>Space Mono · Anybody</span><span>oscuro</span></span><span class="nombre">Riso</span></span></button> <!-- taste-skill-ignore: nombre real de la fuente del estilo Riso de Elysium -->
-  </div>
-  <p class="estilos-resto">Y veintiuno más dentro de Elysium: Neumorfismo, Plastilina, Plano técnico, Holográfico, Orgánico, Tinta electrónica, Trama, Cielo, Cielo gótico, Movimiento, Estatua 87, Stencil, Ácido, Revista JDM, Recortes, Topográfico, Fanzine, Granulado, Cromo, Milenio y Noche morada. Todos se retocan: el color principal, el tono, cada color por separado y cien fuentes gratuitas.</p>
-</section>
+  <!-- Las tres teclas: se pueden pulsar de verdad -->
+  <section class="teclas" id="teclas" aria-labelledby="t-teclas">
+    <div class="teclas-placa">
+      <figure class="pantalla" id="p-interfaz" data-tecla="F12">
+        <img src="media/interfaz.jpg" width="2400" height="1350" loading="lazy" alt="La Interfaz de Elysium sobre la pantalla difuminada: los avisos del móvil a la izquierda, la canción con su letra en el centro, el PC y las descargas a la derecha y el dock de apps abajo.">
+      </figure>
+      <figure class="pantalla" id="p-agora" data-tecla="F7">
+        <img src="media/agora-inicio.jpg" width="1920" height="1200" loading="lazy" alt="Ágora, la ventana de ajustes de Elysium, en su Inicio: lo que suena, el calendario, los avisos que esperan y el estado del PC.">
+      </figure>
+      <figure class="pantalla" id="p-suena" data-tecla="F8">
+        <video width="1200" height="900" muted loop playsinline preload="none" poster="media/letra.jpg" aria-label="Ahora suena: la canción a pantalla completa con su letra sincronizada.">
+          <source src="media/letra.webm" type="video/webm">
+          <source src="media/letra.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </div>
+    <div class="teclas-texto">
+      <div class="pestanas" role="tablist" aria-label="Las tres pantallas de Elysium">
+        <button type="button" role="tab" id="tab-F12" aria-controls="p-interfaz" aria-selected="true" data-tecla="F12">Ctrl + Shift + F12</button>
+        <button type="button" role="tab" id="tab-F7" aria-controls="p-agora" aria-selected="false" data-tecla="F7">F7</button>
+        <button type="button" role="tab" id="tab-F8" aria-controls="p-suena" aria-selected="false" data-tecla="F8">F8</button>
+      </div>
+      <div class="teclas-cuerpo">
+        <h2 id="t-teclas">Tres teclas, tres pantallas</h2>
+        <div class="explica" data-tecla="F12">
+          <h3>La Interfaz</h3>
+          <p>Se abre encima de lo que estés haciendo, también de un juego. Los avisos del móvil a un lado, la canción con su letra en el centro, tu PC y tus descargas al otro, y abajo un dock con WhatsApp, Instagram, Discord y tus apps.</p>
+        </div>
+        <div class="explica" data-tecla="F7">
+          <h3>Ágora</h3>
+          <p>La ventana para dejarlo todo a tu gusto: el calendario, los avisos, la isla, los widgets, los 29 estilos y la Tienda, con un buscador para llegar a cada ajuste.</p>
+        </div>
+        <div class="explica" data-tecla="F8">
+          <h3>Ahora suena</h3>
+          <p>La canción a pantalla completa, con su portada, su letra al segundo, catorce fondos y ocho visualizadores que bailan con lo que suena.</p>
+        </div>
+        <p class="pista">Pulsa las teclas en tu teclado: aquí ya funcionan.</p>
+      </div>
+      <div class="acciones">
+        <a class="celda celda-tinta" href="#descargar-final">Descargar</a>
+        <a class="celda" href="#atajos">Todos los atajos</a>
+      </div>
+    </div>
+  </section>
 
-<!-- second half: the shop, the keys and the questions, with the screen beside them again -->
-<div class="split split-b" id="abajo">
-  <div class="lectura">
+  <!-- Lo que hace, con una prueba pequeña al lado de cada cosa -->
+  <section class="hace" id="que-hace" aria-labelledby="t-hace">
+    <h2 id="t-hace">Lo que hace</h2>
 
-    <section class="bloque" id="tienda" data-escena="tienda" aria-labelledby="t-tienda">
-      <h2 id="t-tienda">La Tienda</h2>
-      <p class="texto">Dentro de Elysium hay una tienda de programas, apps del móvil y extensiones del navegador. Se instalan con un clic, quedan en el menú Inicio y Elysium te avisa cuando sale una versión nueva, también de sí mismo.</p>
-      <table class="programas">
-        <caption id="tienda-cuenta">Ahora mismo tiene ocho</caption>
-        <thead><tr><th scope="col"><span class="oculto">Icono</span></th><th scope="col">Programa</th><th scope="col">Tipo</th></tr></thead>
-        <tbody id="programas">
-          <tr><td><img src="https://github.com/FutureKiddo/elysium-tienda/releases/download/conversor%401.2.0/icono.png" width="40" height="40" alt="" loading="lazy"></td><td><strong>Conversor</strong><span>Vídeo, audio e imágenes a cualquier formato, y quitar fondos con IA.</span></td><td>Programa · 1.2.0</td></tr>
-          <tr><td><img src="https://github.com/FutureKiddo/elysium-tienda/releases/download/creador-de-stickers%401.0.0/icono.png" width="40" height="40" alt="" loading="lazy"></td><td><strong>Creador de stickers</strong><span>Packs de stickers para WhatsApp, fijos o animados, desde PNG, JPG y GIF.</span></td><td>Programa · 1.0.0</td></tr>
-          <tr><td><img src="https://github.com/FutureKiddo/elysium-tienda/releases/download/lucero%401.18.0/icono-2dd3bedb.png" width="40" height="40" alt="" loading="lazy"></td><td><strong>Lucero</strong><span>Horario, tareas, exámenes y Pomodoro, en el móvil y en el PC.</span></td><td>Programa · 1.18.0</td></tr>
-          <tr><td><img src="https://github.com/FutureKiddo/elysium-tienda/releases/download/lucero-para-android%401.18.0/icono-2dd3bedb.png" width="40" height="40" alt="" loading="lazy"></td><td><strong>Lucero para Android</strong><span>Lucero en tu móvil: horario, tareas, exámenes y Pomodoro con alarma.</span></td><td>Móvil · 1.18.0</td></tr>
-          <tr><td><img src="https://github.com/FutureKiddo/elysium-tienda/releases/download/generador-de-contrasenas%402.0/icono.png" width="40" height="40" alt="" loading="lazy"></td><td><strong>Generador de contraseñas</strong><span>Convierte una frase en una contraseña segura con una máquina de bolas en pixel art.</span></td><td>Programa · 2.0</td></tr>
-          <tr><td><img src="https://github.com/FutureKiddo/elysium-tienda/releases/download/enfoque%401.0.0/icono-c9e7d034.png" width="40" height="40" alt="" loading="lazy"></td><td><strong>Enfoque</strong><span>Pomodoro que bloquea las webs que te distraen.</span></td><td>Extensión · 1.0.0</td></tr>
-          <tr><td><img src="https://github.com/FutureKiddo/elysium-tienda/releases/download/creador-de-stickers-app-del-movil%401.0/icono-fc6651af.png" width="40" height="40" alt="" loading="lazy"></td><td><strong>Creador de stickers: app del móvil</strong><span>La app que pasa a WhatsApp los packs hechos con el Creador de stickers.</span></td><td>Móvil · 1.0</td></tr>
-          <tr><td><img src="https://github.com/FutureKiddo/elysium-tienda/releases/download/cristal%402026.12.2.805/icono-elysium.png" width="40" height="40" alt="" loading="lazy"></td><td><strong>Elysium</strong><span>Y el propio Elysium, que se actualiza desde aquí.</span></td><td>Programa · 2026.11.18</td></tr>
-        </tbody>
-      </table>
-    </section>
+    <article class="modulo modulo-ancho">
+      <div class="prueba prueba-isla" data-ui>
+        <img class="isla-estado activo" src="media/isla/musica.jpg" width="985" height="308" alt="La isla con la canción que suena y sus botones.">
+        <img class="isla-estado" src="media/isla/aviso.jpg" width="1045" height="276" alt="La isla con un mensaje de WhatsApp." loading="lazy">
+        <img class="isla-estado" src="media/isla/llamada.jpg" width="985" height="232" alt="La isla durante una llamada, con silenciar y colgar." loading="lazy">
+        <img class="isla-estado" src="media/isla/enfoque.jpg" width="1025" height="224" alt="La isla con un bloqueo de estudio en marcha y su cuenta atrás." loading="lazy">
+        <img class="isla-estado" src="media/isla/reposo.jpg" width="965" height="224" alt="La isla en reposo, con la hora y el próximo recordatorio." loading="lazy">
+      </div>
+      <div class="modulo-texto">
+        <h3>Una isla arriba en el centro</h3>
+        <p>Negra, pequeña y quieta mientras no pasa nada. Se estira con la canción que suena, una llamada, un aviso, el temporizador o el micro en uso, y vuelve a su sitio.</p>
+        <p>Pasa el ratón y se abre con la música, tu calendario, los controles del PC y el portapapeles.</p>
+      </div>
+    </article>
 
-    <section class="bloque atajos" id="atajos" data-escena="atajos" aria-labelledby="t-atajos">
-      <h2 id="t-atajos" class="palabra">Atajos</h2>
+    <article class="modulo">
+      <div class="prueba prueba-avisos" data-ui>
+        <img src="media/avisos/aviso-1.webp" width="728" height="222" loading="lazy" alt="Un aviso de Elysium: un mensaje de WhatsApp de Lucía que pregunta por una partida.">
+        <img src="media/avisos/aviso-2.webp" width="728" height="222" loading="lazy" alt="Un aviso de Discord del grupo de clase.">
+      </div>
+      <div class="modulo-texto">
+        <h3>Los avisos del móvil, sin quitarte el foco</h3>
+        <p>WhatsApp, Instagram, Discord o Telegram llegan a una tarjeta pequeña que no se pone encima de lo que haces. Desde la Interfaz contestas, los marcas como leídos o los dejas para luego.</p>
+        <p>Funciona con un Android enlazado con Enlace Móvil, la app de Microsoft que ya trae Windows.</p>
+      </div>
+    </article>
+
+    <article class="modulo">
+      <div class="prueba" data-ui>
+        <img src="media/isla/te-llaman.jpg" width="1025" height="232" loading="lazy" alt="La isla cuando te llaman: Mamá, con los botones de colgar y contestar.">
+      </div>
+      <div class="modulo-texto">
+        <h3>Las llamadas, desde el teclado</h3>
+        <p>Ctrl + Shift + F9 contesta, F10 cuelga y F11 silencia el micro, también en mitad de una partida. Hablas por los cascos del PC.</p>
+        <p>Con un Stream Dock, cada acción tiene su tecla con su dibujo.</p>
+      </div>
+    </article>
+
+    <article class="modulo">
+      <div class="prueba prueba-letra" data-ui>
+        <img src="media/letra-ventana.webp" width="410" height="520" loading="lazy" alt="La ventana de letra de Elysium con la portada de fondo y la línea que suena resaltada.">
+      </div>
+      <div class="modulo-texto">
+        <h3>La letra, al segundo</h3>
+        <p>Una ventana pequeña que se pone donde quieras con la letra de lo que suena, palabra a palabra cuando la hay. Sale de Spotify, de YouTube, del navegador o de tu móvil.</p>
+        <p>Si la letra va adelantada, la corriges con dos teclas y se acuerda para la próxima vez.</p>
+      </div>
+    </article>
+
+    <article class="modulo">
+      <div class="prueba prueba-widgets" data-ui>
+        <img src="media/widgets/calendario.webp" width="712" height="712" loading="lazy" alt="El widget de calendario de diciembre con el día de hoy marcado.">
+        <img src="media/widgets/reloj.webp" width="712" height="344" loading="lazy" alt="El widget de reloj con la hora en grande.">
+      </div>
+      <div class="modulo-texto">
+        <h3>Widgets en el escritorio</h3>
+        <p>Reloj, tiempo, calendario, cuentas atrás, música, letra, lo que has escuchado y el rendimiento del PC, sobre una cuadrícula invisible que los mantiene ordenados.</p>
+        <p>Se quedan detrás de tus ventanas, como parte del fondo, y también caben dentro de la Interfaz.</p>
+      </div>
+    </article>
+
+    <article class="modulo">
+      <div class="prueba prueba-tienda" data-ui>
+        <img src="media/agora-tienda-recorte.jpg" width="960" height="575" loading="lazy" alt="La Tienda dentro de Ágora: el buscador, los filtros y el Conversor destacado.">
+      </div>
+      <div class="modulo-texto">
+        <h3>La Tienda</h3>
+        <p id="tienda-texto">Programas, apps del móvil y extensiones que se instalan con un clic y quedan en el menú Inicio. Elysium avisa cuando sale una versión nueva, también de sí mismo.</p>
+        <ul class="tienda-lista" id="tienda-lista">
+          <li>Conversor</li><li>Creador de stickers</li><li>Generador de contraseñas</li><li>Lucero</li><li>Apolus</li><li>Enfoque</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- 29 estilos: Ágora vestida de tres de ellos, como copias caídas alrededor del título -->
+  <section class="estilos" id="estilos" aria-labelledby="t-estilos">
+    <h2 id="t-estilos" class="estilos-titulo"><span>29</span> <span>estilos</span></h2>
+    <div class="copias">
+    <figure class="copia copia-a">
+      <img src="media/estilos/revista.jpg" width="900" height="1200" loading="lazy" alt="Ágora con el estilo Revista: papel claro, letra con serifa y un rojo de portada.">
+    </figure>
+    <figure class="copia copia-b">
+      <img src="media/estilos/terminal.jpg" width="900" height="1200" loading="lazy" alt="Ágora con el estilo Terminal: verde fósforo sobre negro.">
+    </figure>
+    <figure class="copia copia-c">
+      <img src="media/estilos/plastilina.jpg" width="900" height="1200" loading="lazy" alt="Ágora con el estilo Plastilina: bloques de colores pastel.">
+    </figure>
+    </div>
+    <p class="estilos-frase">Cada estilo cambia Elysium entero: colores, letra, esquinas y hasta los iconos del dock. Este de la página es Dylancius.</p>
+  </section>
+
+  <!-- Atajos: la palabra llena la columna y debajo, cada grupo se abre en su sitio -->
+  <section class="atajos" id="atajos" aria-labelledby="t-atajos">
+    <div class="atajos-columna">
+      <h2 id="t-atajos" class="atajos-palabra">Atajos</h2>
       <details open>
-        <summary>El panel</summary>
+        <summary>Las pantallas</summary>
         <dl>
-          <div><dt>Abrir y cerrar el panel</dt><dd>Ctrl + Shift + F12</dd></div>
-          <div><dt>Abrir una app del dock</dt><dd>1 a 8</dd></div>
-          <div><dt>Mostrar u ocultar los avisos</dt><dd>N</dd></div>
-          <div><dt>Cambiar el visualizador de la música</dt><dd>V</dd></div>
-          <div><dt>Volver a lo que hacías</dt><dd>Esc</dd></div>
-        </dl>
-      </details>
-      <details>
-        <summary>La música a pantalla completa</summary>
-        <dl>
+          <div><dt>Abrir y cerrar la Interfaz</dt><dd>Ctrl + Shift + F12</dd></div>
+          <div><dt>Abrir Ágora</dt><dd>Ctrl + Shift + F7</dd></div>
           <div><dt>Abrir Ahora suena</dt><dd>Ctrl + Shift + F8</dd></div>
-          <div><dt>Pausa o sigue</dt><dd>Espacio</dd></div>
-          <div><dt>Siguiente o anterior</dt><dd>→ ←</dd></div>
-          <div><dt>Letra, visualizador, portada y fondo</dt><dd>L · V · C · B</dd></div>
-          <div><dt>Solo la portada, en grande</dt><dd>A</dd></div>
-          <div><dt>Otro color</dt><dd>T</dd></div>
-          <div><dt>La letra empieza aquí</dt><dd>S</dd></div>
-          <div><dt>Adelantar o atrasar la letra</dt><dd>+ −</dd></div>
-          <div><dt>Cerrar la pantalla completa</dt><dd>Esc o F11</dd></div>
+          <div><dt>Volver a lo que hacías</dt><dd>Esc</dd></div>
         </dl>
       </details>
       <details>
@@ -187,79 +212,105 @@
         </dl>
       </details>
       <details>
-        <summary>El menú de Elysium</summary>
+        <summary>Dentro de la Interfaz</summary>
         <dl>
-          <div><dt>Inicio, Tienda, Estilos, Widgets y Ajustes</dt><dd>Ctrl + Shift + F7</dd></div>
+          <div><dt>Abrir una app del dock</dt><dd>1 a 8</dd></div>
+          <div><dt>Mostrar u ocultar los avisos</dt><dd>N</dd></div>
+          <div><dt>Cambiar el visualizador</dt><dd>V</dd></div>
         </dl>
       </details>
-      <p class="texto atajos-pie">Los atajos con Ctrl + Shift funcionan desde cualquier sitio, también dentro de un juego.</p>
-    </section>
-
-    <section class="bloque" id="preguntas" data-escena="preguntas" aria-labelledby="t-preguntas">
-      <h2 id="t-preguntas">Preguntas</h2>
-      <div class="respuestas">
-        <p><strong>¿Cuánto cuesta?</strong> Nada. Sin cuenta, sin anuncios y sin versión de pago.</p>
-        <p><strong>¿Qué necesito?</strong> Windows 11. Para los avisos y las llamadas del móvil, un Android enlazado con Enlace Móvil, la app de Microsoft que ya viene en Windows; para las llamadas, además, Bluetooth.</p>
-        <p><strong>¿Y si no enlazo el móvil?</strong> Todo lo demás funciona igual: los avisos del propio PC, la música, los widgets, los estilos y la Tienda.</p>
-        <p><strong>¿Mis mensajes salen de mi PC?</strong> No. Elysium lee los avisos que Windows y Enlace Móvil ya tienen en tu PC y no tiene servidor propio. Solo pregunta a internet lo que hace falta: la letra y la portada de la canción, el tiempo y las fuentes.</p>
-        <p><strong>Windows dice que «protegió tu PC».</strong> Es porque Elysium no lleva una firma de pago. Pulsa «Más información» y «Ejecutar de todas formas»; solo pasa la primera vez.</p>
-        <p><strong>¿Funciona con juegos a pantalla completa?</strong> Los avisos nunca te quitan el foco. Si el juego usa la pantalla completa exclusiva, Windows no deja dibujar nada encima: ponlo en «ventana sin bordes».</p>
-        <p><strong>¿Gasta mucho?</strong> En reposo, alrededor de un uno por ciento del procesador. Las ventanas de WhatsApp o Instagram se duermen cuando no las usas.</p>
-        <p><strong>¿Cómo se actualiza?</strong> Elysium mira su Tienda al arrancar y cada pocas horas; cuando hay versión nueva te avisa y se actualiza con un botón.</p>
-      </div>
-    </section>
-
-    <section class="cierre" aria-labelledby="t-cierre">
-      <h2 id="t-cierre" class="oculto">Descargar</h2>
-      <p>Descárgalo, ábrelo y pulsa Ctrl + Shift + F12: tu móvil ya está en el PC.</p>
-      <p class="accion"><a class="boton" id="descargar-2" href="https://github.com/FutureKiddo/elysium-tienda/releases">Descargar Elysium</a></p>
-    </section>
-
-  </div>
-
-  <aside class="escenario" aria-label="Elysium en una pantalla">
-    <p class="atajo" aria-hidden="true"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>F7</kbd></p>
-    <div class="pantallas">
-      <div class="escena activa" data-escena="tienda" data-atajo="Ctrl|Shift|F7" data-pie="La Tienda, en el menú de Elysium.">
-        <img src="media/estilos/cristal.jpg" width="1180" height="800" loading="lazy" alt="La Tienda de Elysium con Lucero para Android, Enfoque, Lucero, Elysium y más programas">
-      </div>
-      <div class="escena escena-docks" data-escena="atajos" data-atajo="=El dock, en tres estilos" data-pie="Cada estilo vuelve a dibujar los iconos de tus apps a su manera.">
-        <div class="docks">
-          <img src="media/dock-minimo.png" width="470" height="80" loading="lazy" alt="Dock en el estilo Mínimo">
-          <img src="media/dock-retro90.png" width="600" height="84" loading="lazy" alt="Dock en el estilo Retro 90">
-          <img src="media/dock-kawaii.png" width="585" height="82" loading="lazy" alt="Dock en el estilo Kawaii">
-        </div>
-      </div>
-      <div class="escena" data-escena="preguntas" data-atajo="Ctrl|Shift|F8" data-pie="Mientras lo piensas, la música sigue sonando.">
-        <video muted loop playsinline preload="none" poster="media/halo.jpg" width="1200" height="900" aria-label="El visualizador de halo latiendo alrededor de la portada"><source src="media/halo.webm" type="video/webm"><source src="media/halo.mp4" type="video/mp4"></video>
-      </div>
+      <details>
+        <summary>En Ahora suena</summary>
+        <dl>
+          <div><dt>Pausa o sigue</dt><dd>Espacio</dd></div>
+          <div><dt>Siguiente o anterior</dt><dd>→ ←</dd></div>
+          <div><dt>Letra, visualizador, portada y fondo</dt><dd>L · V · C · B</dd></div>
+          <div><dt>Solo la portada, en grande</dt><dd>A</dd></div>
+          <div><dt>Otro color</dt><dd>T</dd></div>
+          <div><dt>Adelantar o atrasar la letra</dt><dd>+ −</dd></div>
+          <div><dt>Salir</dt><dd>Esc o F11</dd></div>
+        </dl>
+      </details>
+      <details>
+        <summary>En Ágora</summary>
+        <dl>
+          <div><dt>Buscar un ajuste</dt><dd>Ctrl + K</dd></div>
+        </dl>
+      </details>
+      <p class="atajos-pie">Los atajos con Ctrl + Shift funcionan desde cualquier sitio, también dentro de un juego.</p>
     </div>
-    <p class="pie-escena">La Tienda, en el menú de Elysium.</p>
-  </aside>
-</div>
+  </section>
+
+  <!-- Preguntas -->
+  <section class="preguntas" id="preguntas" aria-labelledby="t-preguntas">
+    <h2 id="t-preguntas">Antes de instalarlo</h2>
+    <div class="preguntas-lista">
+      <details>
+        <summary>¿Cuánto cuesta?</summary>
+        <p>Nada. Sin cuenta, sin anuncios y sin versión de pago.</p>
+      </details>
+      <details>
+        <summary>¿Qué necesito?</summary>
+        <p>Windows 11. Para los avisos y las llamadas del móvil, un Android enlazado con Enlace Móvil, la app de Microsoft que ya viene en Windows; para las llamadas, además, Bluetooth. Sin el móvil enlazado, todo lo demás funciona igual.</p>
+      </details>
+      <details>
+        <summary>¿Mis mensajes salen de mi PC?</summary>
+        <p>No. Elysium lee los avisos que Windows y Enlace Móvil ya tienen en tu PC y no tiene servidor propio. Solo pregunta a internet lo que hace falta: la letra y la portada de la canción, el tiempo y las fuentes.</p>
+      </details>
+      <details>
+        <summary>Windows dice que «protegió tu PC»</summary>
+        <p>Es porque Elysium no lleva una firma de pago. Pulsa «Más información» y «Ejecutar de todas formas»; solo pasa la primera vez.</p>
+      </details>
+      <details>
+        <summary>¿Funciona con juegos a pantalla completa?</summary>
+        <p>Los avisos nunca te quitan el foco, y en partida la isla se aparta a un lado. Si el juego usa la pantalla completa exclusiva, Windows no deja dibujar nada encima: ponlo en «ventana sin bordes».</p>
+      </details>
+      <details>
+        <summary>¿Cómo se actualiza?</summary>
+        <p>Elysium mira su Tienda al arrancar y cada pocas horas; cuando hay una versión nueva te avisa y se actualiza con un botón. Si tenías Cristal u Orbit, la versión nueva los sustituye y tus ajustes se quedan.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- La banda entera es el enlace de descarga -->
+  <a class="cierre" id="descargar-final" href="https://github.com/FutureKiddo/elysium-tienda/releases/download/cristal%402026.12.15.1245/Instalar-Elysium.exe">
+    <span class="cierre-frase" id="cierre-frase">Se descarga el instalador (96 MB). Ábrelo y pulsa Ctrl + Shift + F12.</span>
+    <svg class="cierre-flecha" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M14 34 34 14M18 14h16v16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg>
+    <span class="cierre-palabra">Instalar</span>
+  </a>
 
 </main>
 
 <footer class="pie">
-  <div class="pie-foto"><img src="media/halo-cerca.jpg" width="960" height="1080" loading="lazy" alt="La portada de una canción en el centro del halo de Elysium, de cerca"></div>
-  <div class="pie-menu">
-    <p class="marca marca-pie"><img src="media/elysium.png" width="32" height="32" alt=""><span>Elysium</span></p>
-    <nav aria-label="Secciones">
-      <a href="#avisos">Avisos y llamadas</a>
-      <a href="#musica">Música</a>
-      <a href="#widgets">Widgets</a>
-      <a href="#estilos">Estilos</a>
-      <a href="#tienda">Tienda</a>
-      <a href="#preguntas">Preguntas</a>
-    </nav>
-    <div class="pie-bloques">
-      <p>Descarga<br><a href="https://github.com/FutureKiddo/elysium-tienda/releases" id="descargar-3">La última versión</a></p>
-      <p>En GitHub<br><a href="https://github.com/FutureKiddo/elysium-tienda">La Tienda de Elysium</a></p>
+  <div class="pie-columnas">
+    <div>
+      <p class="pie-cabeza">Elysium</p>
+      <p id="pie-version">Versión 2026.12.15</p>
+      <p>Para Windows 11</p>
+      <p>Antes se llamaba Orbit, y antes, Cristal</p>
     </div>
-    <p class="legal">Elysium es gratis. Foto del escritorio: «Milky Way Shines over Snowy La Silla», de ESO/José Francisco Salgado, <a href="https://commons.wikimedia.org/w/index.php?curid=26059347">CC BY 4.0, vía Wikimedia Commons</a>. WhatsApp, Instagram, Discord y las demás apps son marcas de sus dueños.</p>
+    <nav aria-label="Secciones">
+      <p class="pie-cabeza">En esta página</p>
+      <a href="#teclas">Las tres teclas</a>
+      <a href="#que-hace">Lo que hace</a>
+      <a href="#estilos">Estilos</a>
+      <a href="#atajos">Atajos</a>
+    </nav>
+    <div>
+      <p class="pie-cabeza">En GitHub</p>
+      <a href="https://github.com/FutureKiddo/elysium-tienda">La Tienda de Elysium</a>
+      <a href="https://github.com/FutureKiddo/elysium-tienda/releases">Todas las versiones</a>
+      <a href="https://github.com/FutureKiddo/elysium">Esta página</a>
+    </div>
+    <div>
+      <p class="pie-cabeza">Créditos</p>
+      <p>Foto de fondo: <a href="https://commons.wikimedia.org/w/index.php?curid=26059347">«Milky Way Shines over Snowy La Silla»</a>, ESO/José Francisco Salgado, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>.</p>
+    </div>
   </div>
+  <svg class="pie-marca" viewBox="0 0 1000 214" role="img" aria-label="Elysium"><text x="500" y="176" text-anchor="middle" textLength="992" lengthAdjust="spacingAndGlyphs">Elysium</text></svg>
+  <p class="pie-legal">Hecho por FutureKiddo · Elysium es gratis y no tiene nada que ver con Microsoft.</p>
 </footer>
 
-<script src="app.js" defer></script>
+<script src="app.js"></script>
 </body>
 </html>
