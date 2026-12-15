@@ -1,12 +1,12 @@
-// Cristal's page: the screen beside the text follows the section you read, the page can wear any of the
-// styles of the gallery (like Cristal), and the download and the shop come live from the shop's own list.
+// Elysium's page: the screen beside the text follows the section you read, the page can wear any of the
+// styles of the gallery (like Elysium), and the download and the shop come live from the shop's own list.
 'use strict';
 document.documentElement.classList.add('js');
 
-// the styles, as Cristal defines them (UI/Looks.cs): background, panel, text, accent and fonts
-const ESTILOS = {"cristal": {"nombre": "Cristal", "fuente": "", "titulos": "", "oscuro": true, "fondo": "#121216", "panel": "#121216", "texto": "#FFFFFF", "texto2": "#FFFFFF", "acento": "#FFFFFF", "sobreacento": "#1E1E1E", "detalle": "#0A84FF"}, "minimo": {"nombre": "Mínimo", "fuente": "Space Grotesk", "titulos": "", "oscuro": true, "fondo": "#0C0C0C", "panel": "#161616", "texto": "#F4F4F4", "texto2": "#A0A0A0", "acento": "#FFFFFF", "sobreacento": "#0C0C0C", "detalle": "#FFFFFF"}, "terminal": {"nombre": "Terminal", "fuente": "IBM Plex Mono", "titulos": "VT323", "oscuro": true, "fondo": "#050A06", "panel": "#050A06", "texto": "#4DFF7A", "texto2": "#249C46", "acento": "#4DFF7A", "sobreacento": "#041007", "detalle": "#FFCF4D"}, "revista": {"nombre": "Revista", "fuente": "Libre Franklin", "titulos": "Playfair Display", "oscuro": false, "fondo": "#F7F3EA", "panel": "#F7F3EA", "texto": "#151515", "texto2": "#555555", "acento": "#C8102E", "sobreacento": "#FFFFFF", "detalle": "#C8102E"}, "retro90": {"nombre": "Retro 90", "fuente": "IBM Plex Sans", "titulos": "Silkscreen", "oscuro": false, "fondo": "#3A8F8F", "panel": "#C3C3C3", "texto": "#000000", "texto2": "#404040", "acento": "#5B2A86", "sobreacento": "#FFFFFF", "detalle": "#00007A"}, "kawaii": {"nombre": "Kawaii", "fuente": "Baloo 2", "titulos": "", "oscuro": false, "fondo": "#FFE6F0", "panel": "#FFFFFF", "texto": "#5B2F52", "texto2": "#B0679B", "acento": "#FFB3D1", "sobreacento": "#FFFFFF", "detalle": "#C4B5FF"}, "neobrutal": {"nombre": "Neobrutal", "fuente": "Bricolage Grotesque", "titulos": "", "oscuro": false, "fondo": "#C9B8FF", "panel": "#FFFFFF", "texto": "#111111", "texto2": "#333333", "acento": "#FF9BD2", "sobreacento": "#111111", "detalle": "#FFE14F"}, "riso": {"nombre": "Riso", "fuente": "Space Mono", "titulos": "Anybody", "oscuro": true, "fondo": "#1F1B1E", "panel": "#1F1B1E", "texto": "#FF5FA2", "texto2": "#D98AAE", "acento": "#FF5FA2", "sobreacento": "#1F1B1E", "detalle": "#3D5AFE"}}; // taste-skill-ignore: los estilos reales de Cristal (Riso y Terminal usan letra monoespaciada)
+// the styles, as Elysium defines them (UI/Looks.cs): background, panel, text, accent and fonts
+const ESTILOS = {"cristal": {"nombre": "Cristal", "fuente": "", "titulos": "", "oscuro": true, "fondo": "#121216", "panel": "#121216", "texto": "#FFFFFF", "texto2": "#FFFFFF", "acento": "#FFFFFF", "sobreacento": "#1E1E1E", "detalle": "#0A84FF"}, "minimo": {"nombre": "Mínimo", "fuente": "Space Grotesk", "titulos": "", "oscuro": true, "fondo": "#0C0C0C", "panel": "#161616", "texto": "#F4F4F4", "texto2": "#A0A0A0", "acento": "#FFFFFF", "sobreacento": "#0C0C0C", "detalle": "#FFFFFF"}, "terminal": {"nombre": "Terminal", "fuente": "IBM Plex Mono", "titulos": "VT323", "oscuro": true, "fondo": "#050A06", "panel": "#050A06", "texto": "#4DFF7A", "texto2": "#249C46", "acento": "#4DFF7A", "sobreacento": "#041007", "detalle": "#FFCF4D"}, "revista": {"nombre": "Revista", "fuente": "Libre Franklin", "titulos": "Playfair Display", "oscuro": false, "fondo": "#F7F3EA", "panel": "#F7F3EA", "texto": "#151515", "texto2": "#555555", "acento": "#C8102E", "sobreacento": "#FFFFFF", "detalle": "#C8102E"}, "retro90": {"nombre": "Retro 90", "fuente": "IBM Plex Sans", "titulos": "Silkscreen", "oscuro": false, "fondo": "#3A8F8F", "panel": "#C3C3C3", "texto": "#000000", "texto2": "#404040", "acento": "#5B2A86", "sobreacento": "#FFFFFF", "detalle": "#00007A"}, "kawaii": {"nombre": "Kawaii", "fuente": "Baloo 2", "titulos": "", "oscuro": false, "fondo": "#FFE6F0", "panel": "#FFFFFF", "texto": "#5B2F52", "texto2": "#B0679B", "acento": "#FFB3D1", "sobreacento": "#FFFFFF", "detalle": "#C4B5FF"}, "neobrutal": {"nombre": "Neobrutal", "fuente": "Bricolage Grotesque", "titulos": "", "oscuro": false, "fondo": "#C9B8FF", "panel": "#FFFFFF", "texto": "#111111", "texto2": "#333333", "acento": "#FF9BD2", "sobreacento": "#111111", "detalle": "#FFE14F"}, "riso": {"nombre": "Riso", "fuente": "Space Mono", "titulos": "Anybody", "oscuro": true, "fondo": "#1F1B1E", "panel": "#1F1B1E", "texto": "#FF5FA2", "texto2": "#D98AAE", "acento": "#FF5FA2", "sobreacento": "#1F1B1E", "detalle": "#3D5AFE"}}; // taste-skill-ignore: los estilos reales de Elysium (Riso y Terminal usan letra monoespaciada)
 
-const TIENDA = 'https://raw.githubusercontent.com/FutureKiddo/cristal-tienda/main/tienda.json';
+const TIENDA = 'https://raw.githubusercontent.com/FutureKiddo/elysium-tienda/main/tienda.json';
 const reducir = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 // ---- the visualizer stripe of the first card
@@ -90,7 +90,7 @@ escenarios();
   document.querySelectorAll('[data-entra]').forEach((el) => ver.observe(el));
 })();
 
-// ---- colours: mixing and contrast, to turn a Cristal style into this page's tokens
+// ---- colours: mixing and contrast, to turn a Elysium style into this page's tokens
 const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 const hex = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join(''); // taste-skill-ignore: color en hexadecimal, no numeración
 const mezcla = (a, b, t) => hex(rgb(a).map((v, i) => v + (rgb(b)[i] - v) * t));
@@ -145,7 +145,7 @@ function vestir(id) {
   const tienda = document.querySelector('.escena[data-escena="tienda"] img');
   if (tienda) {
     tienda.src = `media/estilos/${ESTILOS[id] ? id : 'cristal'}.jpg`;
-    tienda.alt = `La Tienda de Cristal en el estilo ${ESTILOS[id] ? ESTILOS[id].nombre : 'Cristal'}`;
+    tienda.alt = `La Tienda de Elysium en el estilo ${ESTILOS[id] ? ESTILOS[id].nombre : 'Cristal'}`;
   }
 }
 
@@ -184,7 +184,7 @@ async function tienda() {
     const lista = document.getElementById('programas');
     const resto = programas.filter((p) => p.id !== 'cristal');
     if (!lista || resto.length === 0) return;
-    if (cristal) resto.push(Object.assign({}, cristal, { resumen: 'Y el propio Cristal, que se actualiza desde aquí.' }));
+    if (cristal) resto.push(Object.assign({}, cristal, { resumen: 'Y el propio Elysium, que se actualiza desde aquí.' }));
     lista.replaceChildren(...resto.map((p) => {
       const fila = document.createElement('tr');
       const celdaIcono = document.createElement('td');
@@ -193,7 +193,7 @@ async function tienda() {
       icono.height = 40;
       icono.alt = '';
       icono.loading = 'lazy';
-      icono.src = p.icono || 'media/cristal.png';
+      icono.src = p.icono || 'media/elysium.png';
       celdaIcono.append(icono);
       const celdaTexto = document.createElement('td');
       const nombre = document.createElement('strong');

@@ -1,4 +1,4 @@
-/* Cristal: the page in Cristal's own colours (its dark glass, its blue) and its Windows typeface.
+/* Elysium: the page in Elysium's own colours (its dark glass, its blue) and its Windows typeface.
    Picking a style in the gallery swaps these tokens for that style's (app.js). */
 :root {
   --bg: #0b0c12;
@@ -104,7 +104,7 @@ kbd { font: inherit; }
 .docks img { border-radius: 14px; width: min(100%, 600px); }
 .pie-escena { margin-top: 20px; font-size: var(--t-small); color: var(--muted); max-width: 52ch; min-height: 3em; }
 
-/* ---- the first screen: a card with Cristal's visualizer as its stripe */
+/* ---- the first screen: a card with Elysium's visualizer as its stripe */
 .tarjeta {
   background: var(--paper);
   border-radius: var(--radius);
