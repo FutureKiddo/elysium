@@ -1,57 +1,8 @@
-// Elysium · la página: el friso que se mueve, la canción que suena en la portada, las tres teclas que se pueden
-// pulsar, la isla que cambia y lo que se lee en vivo de la Tienda (versión, tamaño, descarga y programas).
+// Elysium · su ficha en la tienda: las tres teclas que se pueden pulsar, la isla que cambia y las entradas de cada
+// parte. La tienda (los datos en vivo, las fichas y los botones) está en tienda.js.
 'use strict';
 
-const TIENDA = 'https://raw.githubusercontent.com/FutureKiddo/elysium-tienda/main/tienda.json';
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- el friso: a 40 px por segundo, las dos copias a la vez ---------- */
-function friso() {
-  const pistas = document.querySelectorAll('.friso-pista');
-  if (!pistas.length) return;
-  const ancho = pistas[0].getBoundingClientRect().width;
-  const segundos = Math.max(20, ancho / 40);
-  pistas.forEach((p) => p.style.setProperty('--dur', `${segundos.toFixed(1)}s`));
-}
-document.fonts?.ready.then(friso);
-addEventListener('resize', friso);
-
-/* ---------- lo que suena: la letra avanza cada 4 s, como en la demostración de la app ---------- */
-const letra = document.getElementById('suena-letra');
-if (letra) {
-  const versos = [...letra.children].map((li) => li.textContent);
-  // la canción entera: 52 líneas, una cada 4 s desde el segundo 4
-  letra.replaceChildren(...Array.from({ length: 52 }, (_, i) => Object.assign(document.createElement('li'), { textContent: versos[i % versos.length] })));
-  const lineas = [...letra.children];
-  const avance = document.getElementById('suena-avance');
-  const tiempo = document.getElementById('suena-tiempo');
-  const pausa = document.getElementById('suena-pausa');
-  const TOTAL = 214;
-  let seg = 42;
-  let sonando = !quieto;
-  const linea = () => Math.max(0, Math.min(lineas.length - 1, Math.floor((seg - 4) / 4)));
-  const pinta = () => {
-    const n = linea();
-    letra.style.setProperty('--linea', n);
-    lineas.forEach((li, i) => li.classList.toggle('ahora', i === n));
-    tiempo.textContent = `${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, '0')}`;
-    avance.style.transform = `scaleX(${(seg / TOTAL).toFixed(4)})`;
-  };
-  const marca = () => {
-    pausa.setAttribute('aria-pressed', String(!sonando));
-    pausa.setAttribute('aria-label', sonando ? 'Pausa' : 'Seguir');
-  };
-  setInterval(() => {
-    if (!sonando || document.hidden) return;
-    seg = seg + 1 >= TOTAL ? 0 : seg + 1;
-    pinta();
-  }, 1000);
-  pausa.addEventListener('click', () => { sonando = !sonando; marca(); });
-  document.getElementById('suena-atras').addEventListener('click', () => { seg = 4 + Math.max(0, linea() - 1) * 4; pinta(); });
-  document.getElementById('suena-alante').addEventListener('click', () => { seg = Math.min(TOTAL - 1, 4 + (linea() + 1) * 4); pinta(); });
-  pinta();
-  marca();
-}
 
 /* ---------- las tres teclas ---------- */
 const tabs = [...document.querySelectorAll('.pestanas [role="tab"]')];
@@ -94,6 +45,8 @@ addEventListener('keydown', (e) => {
   if (!e.ctrlKey || !e.shiftKey || e.altKey) return;
   if (!['F12', 'F7', 'F8'].includes(e.key)) return;
   e.preventDefault();
+  // en la tienda, las teclas llevan a la ficha de Elysium, a sus tres pantallas
+  if (document.getElementById('elysium-mas')?.hidden) location.hash = 'teclas';
   elegir(e.key, true);
   const tab = tabs.find((t) => t.dataset.tecla === e.key);
   tab.classList.add('pulsada');
@@ -134,7 +87,6 @@ if (!quieto && 'IntersectionObserver' in window) {
     ['.estilos', '.estilos-titulo, .estilos-frase, .copia-a, .copia-b, .copia-c'],
     ['.atajos', '.atajos-palabra, .atajos details, .atajos-pie'],
     ['.preguntas', '.preguntas h2, .preguntas details'],
-    ['.pie', '.pie-columnas > *, .pie-marca'],
   ];
   const vigia = new IntersectionObserver((entradas) => {
     for (const e of entradas) {
@@ -153,55 +105,3 @@ if (!quieto && 'IntersectionObserver' in window) {
     });
   document.documentElement.classList.add('animar');
 }
-
-/* ---------- la Tienda, en vivo ---------- */
-// un programa y su app del móvil son una sola fila: «Apolus · PC · Android»
-const DONDE = { android: 'Android', extension: 'Extensión' };
-const ORDEN = ['PC', 'Android', 'Extensión'];
-const ICONOS = new Set(['apolus', 'conversor', 'creador-de-stickers', 'enfoque', 'filee', 'generador-de-contrasenas', 'lucero', 'roomy', 'screenforge']);
-function agrupar(programas) {
-  const grupos = new Map();
-  for (const p of programas) {
-    if (p.id === 'cristal') continue;
-    const clave = p.id.replace(/-(para-android|app-del-movil)$/, '');
-    const donde = DONDE[p.tipo] || 'PC';
-    const g = grupos.get(clave) || { clave, nombre: p.nombre.replace(/( para Android|: app del móvil)$/, ''), resumen: p.resumen, icono: p.icono, donde: new Set() };
-    if (donde !== 'Android') { g.resumen = p.resumen; g.icono = p.icono; }
-    g.donde.add(donde);
-    grupos.set(clave, g);
-  }
-  return [...grupos.values()];
-}
-function fila(g) {
-  const li = document.createElement('li');
-  const img = Object.assign(document.createElement('img'), { src: ICONOS.has(g.clave) ? `media/tienda/${g.clave}.png` : g.icono, width: 48, height: 48, alt: '', loading: 'lazy' });
-  const texto = document.createElement('div');
-  const nombre = Object.assign(document.createElement('p'), { className: 'tienda-nombre', textContent: `${g.nombre} ` });
-  nombre.append(Object.assign(document.createElement('span'), { textContent: ORDEN.filter((d) => g.donde.has(d)).join(' · ') }));
-  texto.append(nombre, Object.assign(document.createElement('p'), { className: 'tienda-resumen', textContent: g.resumen }));
-  li.append(img, texto);
-  return li;
-}
-const fmtVersion = (v) => v.split('.').slice(0, 3).join('.');
-const fmtMB = (b) => `${Math.round(b / 1048576)} MB`;
-async function tienda() {
-  try {
-    const r = await fetch(`${TIENDA}?r=${Math.floor(Date.now() / 60000)}`, { cache: 'no-store' });
-    if (!r.ok) return;
-    const datos = await r.json();
-    const programas = datos.programas || [];
-    const elysium = programas.find((p) => p.id === 'cristal');
-    if (elysium) {
-      const version = fmtVersion(elysium.version);
-      document.getElementById('dato').textContent = `Versión ${version} · ${fmtMB(elysium.tamano)}`;
-      document.getElementById('pie-version').textContent = `Versión ${version}`;
-      document.getElementById('cierre-frase').textContent = `Se descarga el instalador (${fmtMB(elysium.tamano)}). Ábrelo y pulsa Ctrl + Shift + F12.`;
-      for (const id of ['descargar', 'descargar-final']) document.getElementById(id).href = elysium.archivo;
-    }
-    const grupos = agrupar(programas);
-    if (grupos.length) document.getElementById('tienda-lista').replaceChildren(...grupos.map(fila));
-  } catch {
-    // sin internet: se queda lo escrito en la página
-  }
-}
-tienda();

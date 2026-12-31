@@ -3,75 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elysium · tu móvil, tu música y tu día en el PC</title>
-<meta name="description" content="Elysium es una app gratis para Windows 11: una isla arriba de la pantalla, la Interfaz con los avisos del móvil, la música con su letra y tus widgets, y Ágora para dejarlo todo a tu gusto.">
-<meta property="og:title" content="Elysium · tu móvil, tu música y tu día en el PC">
-<meta property="og:description" content="La isla, la Interfaz (Ctrl + Shift + F12), Ágora (Ctrl + Shift + F7) y Ahora suena (Ctrl + Shift + F8). Gratis, para Windows 11.">
+<title>La tienda de Elysium · las apps de la familia, gratis</title>
+<meta name="description" content="Siete apps gratis para Windows y Android: Elysium, Apolus, Glaux, Ethia, Argeus, Graphis y Nemeus. Bájate solo la que quieras o instálalas con Elysium, que las pone al día solas.">
+<meta property="og:title" content="La tienda de Elysium">
+<meta property="og:description" content="Siete apps gratis para Windows y Android, hechas para ir juntas. Bájate solo la que quieras o instálalas con Elysium.">
 <meta property="og:image" content="https://futurekiddo.github.io/elysium/media/interfaz.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="media/elysium.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="tienda.css">
+<script>document.documentElement.classList.add('js'); if (/^#app\//.test(location.hash)) document.documentElement.classList.add('a-ficha')</script>
 </head>
 <body>
 
-<header class="barra">
-  <a href="#que-hace">Qué hace</a>
-  <a class="marca" href="#arriba" aria-label="Elysium, al principio"><img src="media/elysium.png" width="40" height="40" alt=""><span>Elysium</span></a>
-  <a href="#preguntas">Preguntas</a>
+<svg class="oculto" aria-hidden="true" focusable="false">
+  <symbol id="i-pc" viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></symbol>
+  <symbol id="i-movil" viewBox="0 0 24 24"><path d="M7 2.5h10v19H7zM11 18.5h2"/></symbol>
+  <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-abajo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-elysium" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></symbol>
+</svg>
+
+<header class="cab">
+  <a class="cab-marca" href="#inicio" aria-label="La tienda de Elysium, al principio"><img src="media/elysium.png" width="36" height="36" alt=""><span>Elysium</span></a>
+  <nav class="cab-enlaces" aria-label="La tienda">
+    <a href="#apps">Apps</a>
+    <a href="#instalar">Cómo se instala</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="cab-boton" href="#app/elysium">Descargar Elysium</a>
 </header>
 
 <main id="arriba">
 
-  <!-- El nombre pasa como el friso de un templo por detrás de lo que suena; la tarjeta es la de la Interfaz, hecha en HTML -->
-  <section class="portada" aria-labelledby="titulo">
-    <div class="friso">
-      <div class="friso-linea" aria-hidden="true">
-        <div class="friso-pista"><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div>
-        <div class="friso-pista"><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div>
-      </div>
-      <div class="suena" data-ui role="group" aria-label="La tarjeta de la música de la Interfaz: «Ciudad de cristal», con su letra">
-        <div class="suena-cabeza">
-          <svg class="suena-portada" viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a84a"/><stop offset="1" stop-color="#5a2e14"/></linearGradient></defs><rect width="600" height="600" fill="url(#cielo)"/><circle cx="380" cy="230" r="90" fill="#ffe29a"/><ellipse cx="150" cy="640" rx="330" ry="220" fill="#3a1e10"/><ellipse cx="520" cy="680" rx="300" ry="230" fill="#24120a"/></svg>
-          <div class="suena-datos">
-            <p class="suena-app">Spotify</p>
-            <p class="suena-titulo">Ciudad de cristal</p>
-            <p class="suena-artista">Artista de ejemplo</p>
-          </div>
-        </div>
-        <div class="suena-barra">
-          <span id="suena-tiempo">0:42</span>
-          <span class="suena-pista"><span class="suena-avance" id="suena-avance"></span></span>
-          <span>3:34</span>
-        </div>
-        <div class="suena-botones">
-          <button type="button" id="suena-atras" aria-label="Línea anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7z"/></svg></button>
-          <button type="button" class="suena-pausa" id="suena-pausa" aria-label="Pausa" aria-pressed="false"><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-sigue" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg></button>
-          <button type="button" id="suena-alante" aria-label="Línea siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
-        </div>
-        <ol class="suena-letra" id="suena-letra" aria-hidden="true">
-          <li>Se encienden las luces de la ciudad</li>
-          <li class="ahora">y el cristal se llena de color</li>
-          <li>cada aviso cae como una estrella</li>
-          <li>sin parar la canción</li>
-          <li>subo el volumen, cierro los ojos</li>
-          <li>la noche entera suena a ti</li>
-          <li>y la letra va conmigo, línea a línea</li>
-          <li>hasta el final</li>
-        </ol>
-      </div>
-    </div>
-    <h1 id="titulo" class="portada-titulo"><span class="oculto">Elysium: </span>Tu móvil, tu música y tu día, en el PC</h1>
-    <p class="portada-frase">Una app gratis para Windows 11, sin cuenta y sin anuncios.</p>
-    <div class="portada-accion">
-      <a class="boton" id="descargar" href="https://github.com/FutureKiddo/elysium-tienda/releases/download/cristal%402026.12.15.1245/Instalar-Elysium.exe">Descargar para Windows</a>
-      <p class="portada-dato" id="dato">Versión 2026.12.15 · 96 MB</p>
-    </div>
-  </section>
-
+<!-- La ficha de una app (#app/<id>) va primero: así su título es el primero de la página cuando se ve -->
+<div class="vista" id="vista-app" hidden>
+  <article class="ficha" id="ficha" aria-live="polite"></article>
+  <div id="elysium-mas" hidden>
   <!-- Las tres teclas: se pueden pulsar de verdad, en el teclado o aquí -->
   <section class="teclas" id="teclas" aria-labelledby="t-teclas">
     <div class="teclas-cabeza">
@@ -189,21 +161,11 @@
 
     <article class="modulo">
       <div class="prueba prueba-tienda" data-ui>
-        <ul class="tienda" id="tienda-lista" aria-label="Lo que hay ahora en la Tienda">
-          <li><img src="media/tienda/apolus.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Apolus <span>PC · Android</span></p><p class="tienda-resumen">Tu música del PC y de YouTube Music, con letras que van al segundo.</p></div></li>
-          <li><img src="media/tienda/creador-de-stickers.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Creador de stickers <span>PC · Android</span></p><p class="tienda-resumen">Crea packs de stickers para WhatsApp, fijos o animados, desde PNG, JPG y GIF.</p></div></li>
-          <li><img src="media/tienda/enfoque.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Enfoque <span>Extensión</span></p><p class="tienda-resumen">Pomodoro que bloquea las webs que te distraen.</p></div></li>
-          <li><img src="media/tienda/lucero.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Lucero <span>PC · Android</span></p><p class="tienda-resumen">Horario, tareas, exámenes y Pomodoro, en el móvil y en el PC.</p></div></li>
-          <li><img src="media/tienda/generador-de-contrasenas.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Generador de contraseñas <span>PC</span></p><p class="tienda-resumen">Convierte una frase en una contraseña segura con una máquina de bolas en pixel art.</p></div></li>
-          <li><img src="media/tienda/conversor.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Conversor <span>PC</span></p><p class="tienda-resumen">Vídeo, audio e imágenes a cualquier formato, y quitar fondos con IA.</p></div></li>
-          <li><img src="media/tienda/filee.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Filee <span>PC</span></p><p class="tienda-resumen">Convierte archivos arrastrándolos: imágenes, PDF, Office, vídeo, audio y más.</p></div></li>
-          <li><img src="media/tienda/roomy.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Roomy <span>PC</span></p><p class="tienda-resumen">Limpia el PC: cachés, restos de Windows Update y temporales, explicando cada cosa.</p></div></li>
-          <li><img src="media/tienda/screenforge.png" width="48" height="48" loading="lazy" alt=""><div><p class="tienda-nombre">Screenforge <span>PC</span></p><p class="tienda-resumen">Graba la pantalla con un zoom automático que sigue a tu cursor, sin marca de agua.</p></div></li>
-        </ul>
+        <ul class="tienda" id="tienda-lista" aria-label="Las apps de la familia"></ul>
       </div>
       <div class="modulo-texto">
         <h3>La Tienda</h3>
-        <p>Programas, apps del móvil y extensiones que se instalan con un clic y quedan en el menú Inicio como cualquier otro programa.</p>
+        <p>Las apps de la familia se instalan con un clic: en el PC quedan en el menú Inicio como cualquier otro programa, y las del móvil se instalan con un código QR.</p>
         <p>Elysium mira la Tienda al arrancar y cada pocas horas, y te avisa cuando sale una versión nueva, también de sí mismo.</p>
       </div>
     </article>
@@ -278,14 +240,14 @@
   </section>
 
   <!-- Preguntas -->
-  <section class="preguntas" id="preguntas" aria-labelledby="t-preguntas">
-    <h2 id="t-preguntas">Antes de instalarlo</h2>
+  <section class="preguntas" id="preguntas-elysium" aria-labelledby="t-preguntas-elysium">
+    <h2 id="t-preguntas-elysium">Antes de instalar Elysium</h2>
     <div class="preguntas-lista">
-      <details>
+      <details open>
         <summary>¿Cuánto cuesta?</summary>
         <p>Nada. Sin cuenta, sin anuncios y sin versión de pago.</p>
       </details>
-      <details>
+      <details open>
         <summary>¿Qué necesito?</summary>
         <p>Windows 11. Para los avisos y las llamadas del móvil, un Android enlazado con Enlace Móvil, la app de Microsoft que ya viene en Windows; para las llamadas, además, Bluetooth. Sin el móvil enlazado, todo lo demás funciona igual.</p>
       </details>
@@ -307,46 +269,141 @@
       </details>
     </div>
   </section>
+  </div>
+</div>
 
-  <!-- La banda entera es el enlace de descarga -->
-  <a class="cierre" id="descargar-final" href="https://github.com/FutureKiddo/elysium-tienda/releases/download/cristal%402026.12.15.1245/Instalar-Elysium.exe">
-    <span class="cierre-frase" id="cierre-frase">Se descarga el instalador (96 MB). Ábrelo y pulsa Ctrl + Shift + F12.</span>
-    <svg class="cierre-flecha" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M14 34 34 14M18 14h16v16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg>
-    <span class="cierre-palabra">Instalar</span>
-  </a>
+<div class="vista" id="vista-inicio">
+
+  <!-- La frase de la portada: «La tienda · de Elysium», y entre las dos mitades pasa la cinta con las apps de la familia -->
+  <section class="escena" id="inicio" aria-labelledby="titulo">
+    <div class="escena-fija">
+      <h1 id="titulo" class="frase"><span class="frase-a">La tienda</span> <span class="frase-b">de Elysium</span></h1>
+      <div class="cinta" aria-label="Las apps de la familia">
+        <ol class="cinta-pista" id="cinta">
+          <li><a class="cinta-app" href="#app/elysium" style="--c:#E6E6EA"><span class="cinta-texto"><img src="media/apps/elysium.png" width="64" height="64" alt=""><b>Elysium</b><span>Tu PC, más bonito y más a mano</span></span><video class="cinta-video" width="1200" height="900" autoplay muted loop playsinline preload="metadata" poster="media/letra.jpg" aria-label="Elysium en el PC: la canción que suena, con su letra al segundo"><source src="media/letra.webm" type="video/webm"><source src="media/letra.mp4" type="video/mp4"></video></a></li>
+          <li><a class="cinta-app" href="#app/apolus" style="--c:#E9C46A"><span class="cinta-texto"><img src="media/apps/apolus.png" width="64" height="64" alt=""><b>Apolus</b><span>Tu música, con la letra al segundo</span></span><img class="cinta-foto" src="media/apps/apolus-movil.jpg" width="462" height="1000" alt="Captura de Apolus"></a></li>
+          <li><a class="cinta-app" href="#app/glaux" style="--c:#B5CF8E"><span class="cinta-texto"><img src="media/apps/glaux.png" width="64" height="64" alt=""><b>Glaux</b><span>Tus estudios del insti, en orden</span></span><img class="cinta-foto" src="media/apps/glaux-movil.jpg" width="462" height="1000" alt="Captura de Glaux"></a></li>
+          <li><a class="cinta-app" href="#app/ethia" style="--c:#6FD3D3"><span class="cinta-texto"><img src="media/apps/ethia.png" width="64" height="64" alt=""><b>Ethia</b><span>Buenas costumbres, sin agobios</span></span><img class="cinta-foto" src="media/apps/ethia-movil.jpg" width="462" height="1000" alt="Captura de Ethia"></a></li>
+          <li><a class="cinta-app" href="#app/argeus" style="--c:#C3A6FF"><span class="cinta-texto"><img src="media/apps/argeus.png" width="64" height="64" alt=""><b>Argeus</b><span>Tu cámara de película, con guía inteligente</span></span><img class="cinta-foto" src="media/apps/argeus-movil.jpg" width="462" height="1000" alt="Captura de Argeus"></a></li>
+          <li><a class="cinta-app" href="#app/graphis" style="--c:#8FB4FF"><span class="cinta-texto"><img src="media/apps/graphis.png" width="64" height="64" alt=""><b>Graphis</b><span>Apuntes y dibujos a mano</span></span><img class="cinta-foto" src="media/apps/graphis-movil.jpg" width="462" height="1000" alt="Captura de Graphis"></a></li>
+          <li><a class="cinta-app" href="#app/nemeus" style="--c:#F2704F"><span class="cinta-texto"><img src="media/apps/nemeus.png" width="64" height="64" alt=""><b>Nemeus</b><span>Tu entreno del gym, serie a serie</span></span><img class="cinta-foto" src="media/apps/nemeus-movil.jpg" width="462" height="1000" alt="Captura de Nemeus"></a></li>
+        </ol>
+      </div>
+      <p class="escena-frase">Siete apps gratis para Windows y Android, hechas para ir juntas. Bájate solo la que quieras o instálalas con Elysium.</p>
+    </div>
+  </section>
+
+  <!-- El catálogo: la frase a la izquierda, la tabla a la derecha; al pasar por una fila, sale su captura -->
+  <section class="catalogo" id="apps" aria-labelledby="t-apps">
+    <h2 id="t-apps" class="catalogo-titulo"><span>Siete apps,</span> <span>todas gratis</span></h2>
+    <div class="catalogo-cuerpo">
+      <div class="vista-previa" aria-hidden="true">
+        <div class="vista-previa-marco" id="vista-previa"><img src="media/apps/elysium-movil.jpg" width="462" height="1000" alt=""></div>
+      </div>
+      <div class="catalogo-filas" id="catalogo">
+        <h3 class="grupo">En el PC y en el móvil</h3>
+        <a class="fila" href="#app/elysium" data-id="elysium" style="--c:#E6E6EA"><img class="fila-icono" src="media/apps/elysium.png" width="56" height="56" alt=""><span class="fila-nombre">Elysium</span><span class="fila-lema">Tu PC, más bonito y más a mano</span><span class="fila-donde"><svg aria-hidden="true"><use href="#i-pc"/></svg><svg aria-hidden="true"><use href="#i-movil"/></svg><span>Windows y Android</span></span><span class="fila-ir"><svg aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
+        <a class="fila" href="#app/apolus" data-id="apolus" style="--c:#E9C46A"><img class="fila-icono" src="media/apps/apolus.png" width="56" height="56" alt=""><span class="fila-nombre">Apolus</span><span class="fila-lema">Tu música, con la letra al segundo</span><span class="fila-donde"><svg aria-hidden="true"><use href="#i-pc"/></svg><svg aria-hidden="true"><use href="#i-movil"/></svg><span>Windows y Android</span></span><span class="fila-ir"><svg aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
+        <a class="fila" href="#app/glaux" data-id="glaux" style="--c:#B5CF8E"><img class="fila-icono" src="media/apps/glaux.png" width="56" height="56" alt=""><span class="fila-nombre">Glaux</span><span class="fila-lema">Tus estudios del insti, en orden</span><span class="fila-donde"><svg aria-hidden="true"><use href="#i-pc"/></svg><svg aria-hidden="true"><use href="#i-movil"/></svg><span>Windows y Android</span></span><span class="fila-ir"><svg aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
+        <a class="fila" href="#app/ethia" data-id="ethia" style="--c:#6FD3D3"><img class="fila-icono" src="media/apps/ethia.png" width="56" height="56" alt=""><span class="fila-nombre">Ethia</span><span class="fila-lema">Buenas costumbres, sin agobios</span><span class="fila-donde"><svg aria-hidden="true"><use href="#i-pc"/></svg><svg aria-hidden="true"><use href="#i-movil"/></svg><span>Windows y Android</span></span><span class="fila-ir"><svg aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
+        <h3 class="grupo">En el móvil</h3>
+        <a class="fila" href="#app/argeus" data-id="argeus" style="--c:#C3A6FF"><img class="fila-icono" src="media/apps/argeus.png" width="56" height="56" alt=""><span class="fila-nombre">Argeus</span><span class="fila-lema">Tu cámara de película, con guía inteligente</span><span class="fila-donde"><svg aria-hidden="true"><use href="#i-movil"/></svg><span>Android</span></span><span class="fila-ir"><svg aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
+        <a class="fila" href="#app/graphis" data-id="graphis" style="--c:#8FB4FF"><img class="fila-icono" src="media/apps/graphis.png" width="56" height="56" alt=""><span class="fila-nombre">Graphis</span><span class="fila-lema">Apuntes y dibujos a mano</span><span class="fila-donde"><svg aria-hidden="true"><use href="#i-movil"/></svg><span>Android</span></span><span class="fila-ir"><svg aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
+        <a class="fila" href="#app/nemeus" data-id="nemeus" style="--c:#F2704F"><img class="fila-icono" src="media/apps/nemeus.png" width="56" height="56" alt=""><span class="fila-nombre">Nemeus</span><span class="fila-lema">Tu entreno del gym, serie a serie</span><span class="fila-donde"><svg aria-hidden="true"><use href="#i-movil"/></svg><span>Android</span></span><span class="fila-ir"><svg aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Buscar por lo que quieres hacer: el título se escribe -->
+  <section class="buscar" id="buscar" aria-labelledby="t-buscar">
+    <h2 id="t-buscar" class="oculto">Busca una app por lo que quieres hacer</h2>
+    <div class="buscar-linea" data-ui>
+      <input id="q" class="buscar-campo" type="search" value="estudiar para el examen" autocomplete="off" spellcheck="false" aria-describedby="buscar-ayuda" aria-label="Lo que quieres hacer">
+    </div>
+    <p class="buscar-ayuda" id="buscar-ayuda">Escribe lo que quieres hacer y te decimos qué app de la familia lo hace.</p>
+    <ul class="respuesta" id="respuesta" aria-live="polite">
+      <li><a href="#app/glaux" style="--c:#B5CF8E"><img src="media/apps/glaux.png" width="44" height="44" alt=""><span><b>Glaux</b><span>Tus estudios del insti, en orden</span></span><img class="respuesta-foto" src="media/apps/glaux-movil.jpg" width="462" height="1000" alt=""></a></li>
+    </ul>
+    <div class="ejemplos" aria-label="Otras cosas que puedes buscar">
+      <button type="button" data-q="la letra de mis canciones">la letra de mis canciones</button>
+      <button type="button" data-q="no saltarme el gym">no saltarme el gym</button>
+      <button type="button" data-q="fotos de película">fotos de película</button>
+    </div>
+  </section>
+
+  <!-- Cómo se instala: la barra de progreso de Elysium, en grande -->
+  <section class="instalar" id="instalar" aria-labelledby="t-instalar">
+    <h2 id="t-instalar">Dos formas de tenerlas</h2>
+    <div class="barra-pasos" data-ui>
+      <div class="paso" style="--c:#B5CF8E; --g:1"><b>Un clic</b></div>
+      <div class="paso" style="--c:#6FD3D3; --g:2.2"><b>Unos segundos</b></div>
+      <div class="paso" style="--c:#E9C46A; --g:6"><b>Siempre al día</b></div>
+    </div>
+    <div class="pasos-texto">
+      <p style="--g:1">Primero, en la ficha de la app pulsas «Instalar con Elysium».</p>
+      <p style="--g:2.2">Luego Elysium la baja y comprueba que el archivo es el bueno.</p>
+      <p style="--g:6">Después, cada versión nueva llega sola, y todas tus apps están juntas en un sitio.</p>
+    </div>
+    <p class="instalar-otra">¿Prefieres no usar Elysium? En cada ficha está «Descargar solo»: te bajas el instalador para Windows o el APK para Android, lo instalas tú y vuelves aquí cuando quieras la versión nueva.</p>
+  </section>
+
+  <!-- Preguntas -->
+  <section class="dudas" id="preguntas" aria-labelledby="t-preguntas">
+    <h2 id="t-preguntas">Antes de instalar</h2>
+    <div class="dudas-lista">
+      <details open>
+        <summary>¿Cuánto cuestan?<svg aria-hidden="true"><use href="#i-abajo"/></svg></summary>
+        <p>Nada. Ninguna tiene anuncios, compras dentro ni versión de pago, y ninguna te pide una cuenta.</p>
+      </details>
+      <details open>
+        <summary>¿Bajo solo la app o la instalo con Elysium?<svg aria-hidden="true"><use href="#i-abajo"/></svg></summary>
+        <p>Las dos valen. Si bajas solo la app, tienes el archivo y la pones al día tú. Con Elysium, la Tienda te avisa de cada versión nueva, la instala con un botón y no pierdes tus datos cuando una app cambia de nombre.</p>
+      </details>
+      <details>
+        <summary>¿Cómo sé que el archivo es el bueno?<svg aria-hidden="true"><use href="#i-abajo"/></svg></summary>
+        <p>Cada ficha tiene la huella del archivo (SHA-256). Elysium la comprueba solo antes de instalar. Si lo bajas tú, en Windows abre PowerShell y escribe <code>Get-FileHash</code> seguido del nombre del archivo: tiene que salir la misma.</p>
+      </details>
+      <details>
+        <summary>Windows dice que «protegió tu PC»<svg aria-hidden="true"><use href="#i-abajo"/></svg></summary>
+        <p>Pasa porque las apps no llevan una firma de pago. Pulsa «Más información» y luego «Ejecutar de todas formas»; solo te lo pregunta la primera vez.</p>
+      </details>
+      <details>
+        <summary>Android no me deja instalar el APK<svg aria-hidden="true"><use href="#i-abajo"/></svg></summary>
+        <p>La primera vez, Android te pide permiso para instalar apps de fuera de Google Play: dale permiso al navegador (o a Elysium, si instalas con él) y vuelve a abrir el APK.</p>
+      </details>
+      <details>
+        <summary>¿Hay versión para iPhone o Mac?<svg aria-hidden="true"><use href="#i-abajo"/></svg></summary>
+        <p>Todavía no. Por ahora, las apps son para Windows 10 u 11 y para Android 8 o más nuevo.</p>
+      </details>
+    </div>
+  </section>
+
+</div>
 
 </main>
 
-<footer class="pie">
-  <div class="pie-columnas">
-    <div>
-      <p class="pie-cabeza">Elysium</p>
-      <p id="pie-version">Versión 2026.12.15</p>
-      <p>Para Windows 11</p>
-      <p>Antes se llamaba Orbit, y antes, Cristal</p>
+<!-- El cierre: la invitación y el nombre, cortado por abajo -->
+<footer class="fin" aria-labelledby="t-fin">
+  <div class="fin-arriba">
+    <div class="fin-invita">
+      <h2 id="t-fin">Empieza por Elysium</h2>
+      <p>Con él, las demás se instalan de un clic y se ponen al día solas.</p>
+      <a class="fin-boton" id="fin-boton" href="#app/elysium">Descargar Elysium</a>
     </div>
-    <nav aria-label="Secciones">
-      <p class="pie-cabeza">En esta página</p>
-      <a href="#teclas">Las tres teclas</a>
-      <a href="#que-hace">Lo que hace</a>
-      <a href="#estilos">Estilos</a>
-      <a href="#atajos">Atajos</a>
-    </nav>
-    <div>
-      <p class="pie-cabeza">En GitHub</p>
-      <a href="https://github.com/FutureKiddo/elysium-tienda">La Tienda de Elysium</a>
+    <nav class="fin-enlaces" aria-label="En GitHub">
+      <a href="https://github.com/FutureKiddo/elysium-tienda">La Tienda en GitHub</a>
       <a href="https://github.com/FutureKiddo/elysium-tienda/releases">Todas las versiones</a>
       <a href="https://github.com/FutureKiddo/elysium">Esta página</a>
-    </div>
-    <div>
-      <p class="pie-cabeza">Créditos</p>
-      <p>Foto de fondo: <a href="https://commons.wikimedia.org/w/index.php?curid=26059347">«Milky Way Shines over Snowy La Silla»</a>, ESO/José Francisco Salgado, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>.</p>
-    </div>
+    </nav>
   </div>
-  <svg class="pie-marca" viewBox="0 0 1000 214" role="img" aria-label="Elysium"><text x="500" y="176" text-anchor="middle" textLength="992" lengthAdjust="spacingAndGlyphs">Elysium</text></svg>
-  <p class="pie-legal">Hecho por FutureKiddo · Elysium es gratis y no tiene nada que ver con Microsoft.</p>
+  <div class="fin-legal">
+    <p>Hecho por FutureKiddo · Gratis, y sin nada que ver con Microsoft ni con Google.</p>
+    <p>Foto de fondo de algunas capturas: <a href="https://commons.wikimedia.org/w/index.php?curid=26059347">«Milky Way Shines over Snowy La Silla»</a>, ESO/José Francisco Salgado, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>.</p>
+  </div>
+  <p class="fin-nombre" aria-hidden="true">Elysium</p>
 </footer>
 
 <script src="app.js"></script>
+<script src="tienda.js"></script>
 </body>
 </html>
