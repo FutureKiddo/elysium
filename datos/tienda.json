@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "revision": 29,
+ "revision": 30,
  "programas": [
   {
    "id": "graphis",
@@ -73,19 +73,19 @@
    "nombre": "Argeus",
    "resumen": "La cámara que te ayuda a encuadrar, con colores de película y cámaras de antes.",
    "descripcion": "Argeus mira lo que tienes delante y te marca dónde hay una buena foto: tocas el encuadre que más te guste y te va diciendo hacia dónde mover el móvil hasta que encaja.\nElige entre películas de carrete y diecisiete cámaras de antes, cada una con su color, su grano, su flash y su marco: compactas con la fecha naranja, videocámaras de cinta, móviles de teclas e instantáneas.\n¿Quieres repetir una foto que has visto? Añádela desde tu galería y úsala de guía: la foto se hace sola cuando tu pose coincide.\nCon los mandos Pro decides la luz, el blanco y el enfoque a mano, con ayudas como las de las cámaras de cine.\nOrdena también las fotos del móvil: déjalas donde están, muévelas a una carpeta o mándalas a la papelera. Android te pide confirmar antes de aplicar cambios.\nAntes se llamaba Iridia. Su nombre viene de Argos, el gigante de cien ojos que lo veía todo.",
-   "novedades": "Iridia ahora se llama Argeus y estrena icono: un ojo con el diafragma de una cámara.\nTus fotos, tus guías, tus ajustes y lo que ya mandaste al PC pasan solos de Iridia a Argeus al abrirla por primera vez. Se comprueba todo antes de cambiar nada.\nCuando acaba, puedes quitar Iridia con un toque. Si la Tienda hace el cambio, la quita ella.\nArgeus volverá a pedirte los permisos de la cámara y de tus fotos.",
-   "version": "0.5.0",
-   "publicado": "2026-12-30T19:39:02.4282350Z",
-   "tamano": 90255889,
-   "sha256": "d79bbf051bc7dcbb89807b1c13cbe9086c98cf545beb8932fc09529bb3dac3c9",
-   "archivo": "https://github.com/FutureKiddo/elysium-tienda/releases/download/argeus%400.5.0/Argeus-0.5.0.apk",
-   "icono": "https://github.com/FutureKiddo/elysium-tienda/releases/download/argeus%400.5.0/icono-343ba66c.png",
+   "novedades": "Argeus 0.6.0 mejora el encuadre y el seguimiento, y renueva las pantallas de cámaras.\nSe mantienen tus fotos, guías, ajustes y la conexión con Elysium.",
+   "version": "0.6.0",
+   "publicado": "2027-01-01T15:36:31Z",
+   "tamano": 90682842,
+   "sha256": "fb73ee42609693cebddfb97a04194ca4fc04fe1d0d70cda864b94052027b63d2",
+   "archivo": "https://github.com/FutureKiddo/elysium-tienda/releases/download/argeus%400.6.0/Argeus-0.6.0.apk",
+   "icono": "https://github.com/FutureKiddo/elysium-tienda/releases/download/argeus%400.6.0/icono-343ba66c.png",
    "capturas": [
-    "https://github.com/FutureKiddo/elysium-tienda/releases/download/argeus%400.5.0/captura-3c09d455.jpg",
-    "https://github.com/FutureKiddo/elysium-tienda/releases/download/argeus%400.5.0/captura-d5069518.jpg",
-    "https://github.com/FutureKiddo/elysium-tienda/releases/download/argeus%400.5.0/captura-fa17d169.jpg",
-    "https://github.com/FutureKiddo/elysium-tienda/releases/download/argeus%400.5.0/captura-2b62abd3.jpg",
-    "https://github.com/FutureKiddo/elysium-tienda/releases/download/argeus%400.5.0/captura-c308434b.jpg"
+    "https://github.com/FutureKiddo/elysium-tienda/releases/download/argeus%400.6.0/captura-3c09d455.jpg",
+    "https://github.com/FutureKiddo/elysium-tienda/releases/download/argeus%400.6.0/captura-d5069518.jpg",
+    "https://github.com/FutureKiddo/elysium-tienda/releases/download/argeus%400.6.0/captura-fa17d169.jpg",
+    "https://github.com/FutureKiddo/elysium-tienda/releases/download/argeus%400.6.0/captura-2b62abd3.jpg",
+    "https://github.com/FutureKiddo/elysium-tienda/releases/download/argeus%400.6.0/captura-c308434b.jpg"
    ],
    "tipo": "android",
    "argumentos": "",
