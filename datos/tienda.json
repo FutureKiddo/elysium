@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "revision": 30,
+ "revision": 31,
  "programas": [
   {
    "id": "graphis",
@@ -364,6 +364,52 @@
    "destacado": 0,
    "paquete": "com.nocheconfy.ambros",
    "lema": "La ruleta para decidir qu? comer"
+  },
+  {
+   "id": "talia-para-android",
+   "nombre": "Talía para Android",
+   "resumen": "Importa tus packs del PC y añade a WhatsApp solo los que elijas.",
+   "descripcion": "Recibe los packs ZIP que exportas desde Talía para Windows. Puedes importar los ZIP antiguos del Creador de stickers, ver tus packs en la galería y añadir cada uno a WhatsApp por separado.",
+   "novedades": "Nueva app Talía con el icono de la máscara y diseño negro y rosa.\nTalía usa un paquete Android nuevo: importa otra vez desde el PC los ZIP originales antes de quitar la app antigua.",
+   "version": "1.0.0",
+   "publicado": "2027-01-01T16:08:03Z",
+   "tamano": 60240,
+   "sha256": "02460b3553b0e72144e1defb18d64e37e94c23c1bceccbea663045674c241637",
+   "archivo": "https://github.com/FutureKiddo/elysium-tienda/releases/download/talia-para-android%401.0.0/Talia-1.0.0.apk",
+   "icono": "https://github.com/FutureKiddo/elysium-tienda/releases/download/talia-para-android%401.0.0/icono-54f94476.png",
+   "capturas": [],
+   "tipo": "android",
+   "argumentos": "",
+   "registro": "",
+   "abrir": "",
+   "color": "#F4A6C0",
+   "destacado": 0,
+   "paquete": "com.nocheconfy.talia",
+   "lema": "Tus packs de stickers, a WhatsApp",
+   "web": ""
+  },
+  {
+   "id": "talia-para-windows",
+   "nombre": "Talía para Windows",
+   "resumen": "Crea packs de stickers para WhatsApp y expórtalos a Talía para Android.",
+   "descripcion": "Crea packs fijos o animados desde PNG, JPG y GIF. Recorta, quita fondos lisos, aplica formas, bordes, sombras, texto o movimiento y exporta los packs para el móvil. Conserva la biblioteca existente del Creador de stickers.",
+   "novedades": "Nueva marca Talía, icono de máscara y diseño negro y rosa.\nLa biblioteca local sigue en la carpeta anterior para conservar los packs que ya tenías.",
+   "version": "1.0.0",
+   "publicado": "2027-01-01T16:08:03Z",
+   "tamano": 112969787,
+   "sha256": "5ae5ac6bd3141dc3177fe1d99385912693867848a1d4ef55534a51c57d71fd7d",
+   "archivo": "https://github.com/FutureKiddo/elysium-tienda/releases/download/talia%401.0.0/Instalar-Talia-1.0.0.exe",
+   "icono": "https://github.com/FutureKiddo/elysium-tienda/releases/download/talia%401.0.0/icono-54f94476.png",
+   "capturas": [],
+   "tipo": "instalador",
+   "argumentos": "",
+   "registro": "",
+   "abrir": "",
+   "color": "#F4A6C0",
+   "destacado": 0,
+   "paquete": "",
+   "lema": "Crea stickers para WhatsApp",
+   "web": ""
   }
  ]
 }
